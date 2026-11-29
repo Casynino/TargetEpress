@@ -77,9 +77,9 @@ A separate `Role.DEVELOPER` row with its own email and password — never a flag
 
 One place: `COMPANY` in `lib/constants.ts` (`promiseSw`, `promiseEn`, `promiseDays`, and the numbers `promiseMinDays` / `promiseMaxDays`). The homepage, footer, sign-in page and share card state it from there, and the dashboards' "Within the … day promise" figure is graded against `promiseMaxDays`, so changing the words without the numbers puts a wrong figure on the owner's screen. Never write the days anywhere else.
 
-## Developed by Nino
+## The "by Nino" credit
 
-"Developed by Nino" at the foot of the sign-in page opens `/nino`, Nino's own page of every live project (copied from the Vegas project's `/nino`, owner 9 Nov 2026). The list is `app/nino/work.ts` — every line from the project's own live site or from Nino, nothing invented; screenshots in `public/nino`. English only by design. Keep it in step with the Vegas copy when a project is added.
+The line at the foot of the sign-in page ("Air Cargo System by Nino") opens **https://www.casynino.com** in a new tab with `rel="noopener noreferrer"`; the address is written once, in `lib/portfolio.mjs`. The old `/nino` portfolio page in this project is gone (30 Nov 2026): `next.config.mjs` redirects `/nino` and everything under it to casynino.com permanently. Keep the credit's words and look as they are, and do not add the page back.
 
 ## Language
 

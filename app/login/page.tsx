@@ -9,6 +9,7 @@ import { LoginGate } from "@/components/login-gate";
 import { LoginSky } from "@/components/login-sky";
 import { COMPANY } from "@/lib/constants";
 import { t } from "@/lib/i18n";
+import { PORTFOLIO_URL } from "@/lib/portfolio.mjs";
 import { viewerLocale } from "@/lib/viewer";
 
 // The scene is always night, so the phone's own bar is too.
@@ -235,7 +236,7 @@ export default async function LoginPage({
 }
 
 /**
- * Who built the system — the system's name and "by Nino", one quiet line to Nino's page and work, worded like the other
+ * Who built the system — the system's name and "by Nino", one quiet line to Nino's portfolio, worded like the other
  * systems' sign-in pages ("The Distribution Chain by Nino", "Pad Distribution Chain by Nino", "Sea Freight System by
  * Nino"). Plain text, no pill or badge around it, and never "Developed by" (owner, 9 Nov 2026).
  */
@@ -243,14 +244,16 @@ function SystemBy({ system, by }: { system: string; by: string }) {
   return (
     <p className="flex flex-wrap items-center justify-center gap-x-1.5 text-xs text-white/45">
       <span>{system}</span>
-      <Link
-        href="/nino"
+      <a
+        href={PORTFOLIO_URL}
+        target="_blank"
+        rel="noopener noreferrer"
         aria-label={`${system} ${by} Nino`}
         className="focus-ring group inline-flex min-h-9 items-center gap-1 rounded transition-colors hover:text-white"
       >
         {by} <span className="font-semibold text-white/75 transition-colors group-hover:text-[#e74049]">Nino</span>
         <ArrowUpRight className="size-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden="true" />
-      </Link>
+      </a>
     </p>
   );
 }

@@ -1,6 +1,13 @@
+import { PORTFOLIO_URL } from "./lib/portfolio.mjs";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // /nino was Nino's own page of work and is now a site of its own. Permanent, with everything under
+  // it, so links already shared and search results still arrive.
+  async redirects() {
+    return [{ source: "/nino/:path*", destination: PORTFOLIO_URL, permanent: true }];
+  },
   // A verification build must not fight the running dev server for `.next`.
   // Unset in normal use, so Vercel and `npm run build` are untouched.
   ...(process.env.NEXT_BUILD_DIST_DIR
