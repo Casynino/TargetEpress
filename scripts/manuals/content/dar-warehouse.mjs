@@ -4,8 +4,8 @@
  */
 
 export default {
-  department: ["Dar es Salaam Warehouse", "Ghala la Dar es Salaam"],
-  version: "1.0",
+  department: ["Dar es Salaam Warehouse", "Warehouse la Dar es Salaam"],
+  version: "2.0",
   labels: {
     version: ["Version", "Toleo"],
     languages: ["Languages", "Lugha"],
@@ -14,7 +14,7 @@ export default {
   },
   languages: "English · Kiswahili",
   audience: "Dar floor and counter staff",
-  issued: "August 2026",
+  issued: ["December 2026", "Desemba 2026"],
   contentsAlt: "Yaliyomo",
 
   callouts: {
@@ -26,7 +26,126 @@ export default {
 
   sections: [
     {
-      title: ["Welcome to the Dar floor", "Karibu kwenye ghala la Dar"],
+      "title": [
+        "What is new in this edition",
+        "Yaliyo mapya kwenye toleo hili"
+      ],
+      "blurb": [
+        "December 2026. What has changed in the system since the August edition, and what it means for your desk.",
+        "Desemba 2026. Kilichobadilika kwenye mfumo tangu toleo la Agosti, na kinachomaanisha kwa kitengo chako."
+      ],
+      "pages": [
+        {
+          "title": [
+            "What changed, part 1",
+            "Mabadiliko, sehemu ya 1"
+          ],
+          "eyebrow": [
+            "Edition 2",
+            "Toleo la 2"
+          ],
+          "blocks": [
+            {
+              "type": "cards",
+              "columns": 2,
+              "items": [
+                {
+                  "label": [
+                    "New",
+                    "Mpya"
+                  ],
+                  "title": [
+                    "A new home screen",
+                    "Ukurasa mpya wa mwanzo"
+                  ],
+                  "body": [
+                    "Your home screen opens on a banner with your desk's name, then quick links, 'Needs your attention' and today's numbers. On a phone it is just the list, with no extra buttons. *Start every day there. The system writes your to-do list; when it is empty, the desk is clear.*",
+                    "Ukurasa wako wa mwanzo unaanza na bango lenye jina la kitengo chako, kisha njia za mkato, 'Yanayohitaji uangalizi wako' na takwimu za leo. Kwenye simu ni orodha tu, bila vitufe vya ziada. *Anza kila siku hapo. Mfumo huandika orodha yako ya kazi; ikiwa ni tupu, kazi imekwisha.*"
+                  ]
+                },
+                {
+                  "label": [
+                    "New",
+                    "Mpya"
+                  ],
+                  "title": [
+                    "Shillings first",
+                    "Shilingi kwanza"
+                  ],
+                  "body": [
+                    "Money is shown in shillings (TSh) first, with the dollar figure beside it. Prices are still set in dollars and every total is added up in shillings, so TSh 20,000 reads exactly 20,000. *Read the TSh figure. The dollar figure is the one printed on the bill.*",
+                    "Pesa huonyeshwa kwa shilingi (TSh) kwanza, na kiasi cha dola kando yake. Bei bado zinawekwa kwa dola, na kila jumla huhesabiwa kwa shilingi, kwa hiyo TSh 20,000 husomeka 20,000 kamili. *Soma kiasi cha TSh. Kiasi cha dola ndicho kilichoandikwa kwenye ankara.*"
+                  ]
+                },
+                {
+                  "label": [
+                    "New",
+                    "Mpya"
+                  ],
+                  "title": [
+                    "Use it as a phone app",
+                    "Itumie kama programu ya simu"
+                  ],
+                  "body": [
+                    "The system can be added to a phone's home screen and opens full screen, like an app. On the sign-in page press Sign in, then 'Get the full-screen app' for the steps for your phone. *Same email and password as on a computer. Nothing to install from a store.*",
+                    "Mfumo unaweza kuwekwa kwenye skrini ya mwanzo ya simu na kufunguka skrini nzima, kama programu. Kwenye ukurasa wa kuingia bonyeza Sign in, kisha 'Get the full-screen app' kuona hatua za simu yako. *Barua pepe na nenosiri ni vile vile kama kwenye kompyuta. Hakuna cha kupakua dukani.*"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": [
+            "What changed, part 2",
+            "Mabadiliko, sehemu ya 2"
+          ],
+          "eyebrow": [
+            "Edition 2",
+            "Toleo la 2"
+          ],
+          "blocks": [
+            {
+              "type": "cards",
+              "columns": 2,
+              "items": [
+                {
+                  "label": [
+                    "New",
+                    "Mpya"
+                  ],
+                  "title": [
+                    "Whose record is it?",
+                    "Rekodi ni ya nani?"
+                  ],
+                  "body": [
+                    "From the arrival scan, the cargo's record belongs to Dar es Salaam: you can correct or cancel it. Cargo not yet landed is still Guangzhou's. The handover is one-way. *Correct what you receive. A delivered consignment cannot be cancelled.*",
+                    "Kuanzia skani ya kuwasili, rekodi ya mzigo ni ya Dar es Salaam: unaweza kuirekebisha au kuifuta. Mzigo ambao haujatua bado ni wa Guangzhou. Makabidhiano hayarudi nyuma. *Rekebisha unachopokea. Mzigo uliokabidhiwa hauwezi kufutwa.*"
+                  ]
+                },
+                {
+                  "label": [
+                    "New",
+                    "Mpya"
+                  ],
+                  "title": [
+                    "Priced at check-in",
+                    "Bei huwekwa wakati wa kupokea"
+                  ],
+                  "body": [
+                    "The system prices cargo when you check the boxes off the manifest, using the confirmed weight and count. Nothing is billed before it lands, and until then the cargo page says 'Priced at check-in'. *Count and weigh carefully: the bill is made from your figures.*",
+                    "Mfumo huweka bei unapokagua masanduku kwenye manifesti, kwa uzito na idadi iliyothibitishwa. Hakuna ankara kabla mzigo haujatua; hadi hapo ukurasa wa mzigo unaandika 'Priced at check-in'. *Hesabu na pima kwa makini: ankara inatokana na namba zako.*"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+
+    {
+      title: ["Welcome to the Dar floor", "Karibu kwenye warehouse la Dar"],
       blurb: [
         "From the moment a flight lands until a customer walks out with their boxes, the cargo is yours.",
         "Tangu ndege inapotua hadi mteja anapotoka na mizigo yake, mizigo hiyo iko chini yako.",
@@ -73,7 +192,7 @@ export default {
               ],
               rows: [
                 [
-                  ["Read the floor", "Angalia hali ya ghala"],
+                  ["Read the floor", "Angalia hali ya warehouse"],
                   ["Three chips and one panel tell you the whole morning.", "Vipimo vitatu na paneli moja vinakuonyesha kazi ya asubuhi nzima."],
                 ],
                 [
@@ -157,7 +276,7 @@ export default {
           keys: [
             { n: 1, title: ["Email", "Barua pepe"], body: ["Your work email, e.g. warehouse@targetexpress.co.tz.", "Barua pepe yako ya kazi, mfano warehouse@targetexpress.co.tz."] },
             { n: 2, title: ["Password", "Nenosiri"], body: ["Set by management. Change it from Profile once you are in.", "Imewekwa na uongozi. Ibadilishe kwenye Wasifu baada ya kuingia."] },
-            { n: 3, title: ["Sign in", "Ingia"], body: ["Takes you to the Dar floor home screen.", "Inakupeleka kwenye ukurasa wa ghala la Dar."] },
+            { n: 3, title: ["Sign in", "Ingia"], body: ["Takes you to the Dar floor home screen.", "Inakupeleka kwenye ukurasa wa warehouse la Dar."] },
           ],
           callout: {
             kind: "tip",
@@ -201,10 +320,10 @@ export default {
             },
             {
               n: 2,
-              title: ["Three floor chips", "Vipimo vitatu vya ghala"],
+              title: ["Three floor chips", "Vipimo vitatu vya warehouse"],
               body: [
                 "Cargo in the warehouse, boxes on the floor, weight on the floor. The boxes chip reads 'short of the manifest' when fewer cartons were ticked in than Guangzhou declared.",
-                "Mizigo iliyoko ghalani, maboksi yaliyopo, na uzito uliopo. Kipimo cha maboksi husema 'pungufu ya orodha' pale maboksi yaliyopokelewa ni machache kuliko Guangzhou walivyotangaza.",
+                "Mizigo iliyoko warehouse, maboksi yaliyopo, na uzito uliopo. Kipimo cha maboksi husema 'pungufu ya orodha' pale maboksi yaliyopokelewa ni machache kuliko Guangzhou walivyotangaza.",
               ],
             },
             {
@@ -252,9 +371,9 @@ export default {
                 [["Scan & release", "/app/release"], ["One scan takes you to everything you need to hand cargo over.", "Skani moja inakupa kila kitu unachohitaji kukabidhi mzigo."]],
                 [["Pickup Queue", "/app/pickup-queue"], ["Who may collect today, and what is blocking the rest.", "Nani anaweza kuchukua leo, na nini kinazuia wengine."]],
                 [["Receiving Dock", "/app/receive"], ["Flights to land, and the bench where you check them in.", "Ndege za kupokea, na sehemu ya kukagua mizigo."]],
-                [["Available Cargo", "/app/inventory"], ["What is on the floor now, and how long each piece has stood.", "Kilichopo ghalani sasa, na muda kila mzigo umekaa."]],
+                [["Available Cargo", "/app/inventory"], ["What is on the floor now, and how long each piece has stood.", "Kilichopo warehouse sasa, na muda kila mzigo umekaa."]],
                 [["Collected Cargo", "/app/deliveries"], ["Every handover, with the receiver, the relationship and the photo.", "Kila makabidhiano, na aliyepokea, uhusiano wake na picha."]],
-                [["Issues & Claims", "/app/exceptions"], ["Cases on your floor. Move them along; the CEO approves payouts.", "Kesi za ghala lako. Zisogeze mbele; Mkurugenzi ndiye anaidhinisha malipo."]],
+                [["Issues & Claims", "/app/exceptions"], ["Cases on your floor. Move them along; the CEO approves payouts.", "Kesi za warehouse lako. Zisogeze mbele; Mkurugenzi ndiye anaidhinisha malipo."]],
                 [["Reports", "/app/reports"], ["Throughput, how long each leg took, and who did the work.", "Kiasi cha kazi, muda wa kila hatua, na nani alifanya kazi."]],
               ],
             },
@@ -375,12 +494,12 @@ export default {
         },
         {
           kind: "screen",
-          title: ["Available Cargo — what is standing", "Mizigo iliyopo — iliyoko ghalani"],
-          eyebrow: ["The floor", "Ghalani"],
+          title: ["Available Cargo — what is standing", "Mizigo iliyopo — iliyoko warehouse"],
+          eyebrow: ["The floor", "Warehouse"],
           route: "/app/inventory",
           intro: [
             "What is on the floor now, sorted by how long it has stood. Storage is free for 7 days, then USD 2 per day. You cannot see or quote the charge — tell the customer to collect and let Finance state the amount.",
-            "Kilichoko ghalani sasa, kimepangwa kwa muda kilichokaa. Uhifadhi ni bure kwa siku 7, kisha USD 2 kwa siku. Huwezi kuona wala kutaja gharama — mwambie mteja aje kuchukua, na Fedha ndio watataja kiasi.",
+            "Kilichoko warehouse sasa, kimepangwa kwa muda kilichokaa. Uhifadhi ni bure kwa siku 7, kisha USD 2 kwa siku. Huwezi kuona wala kutaja gharama — mwambie mteja aje kuchukua, na Fedha ndio watataja kiasi.",
           ],
           figure: { shot: "available-cargo-hero", crop: true },
         },
@@ -417,9 +536,9 @@ export default {
               type: "flow",
               steps: [
                 { who: ["Customer", "Mteja"], what: ["Books on the website", "Anaagiza kupitia tovuti"], tone: "draft" },
-                { who: ["Guangzhou", "Ghala la Guangzhou"], what: ["Cargo arrives, is registered", "Mzigo unafika, unasajiliwa"], tone: "draft" },
-                { who: ["Guangzhou", "Ghala la Guangzhou"], what: ["Weighed, photographed, labelled", "Unapimwa, unapigwa picha, unawekewa lebo"], tone: "draft" },
-                { who: ["Guangzhou", "Ghala la Guangzhou"], what: ["Sealed and dispatched", "Kundi linafungwa na kusafirishwa"], tone: "draft" },
+                { who: ["Guangzhou", "Warehouse la Guangzhou"], what: ["Cargo arrives, is registered", "Mzigo unafika, unasajiliwa"], tone: "draft" },
+                { who: ["Guangzhou", "Warehouse la Guangzhou"], what: ["Weighed, photographed, labelled", "Unapimwa, unapigwa picha, unawekewa lebo"], tone: "draft" },
+                { who: ["Guangzhou", "Warehouse la Guangzhou"], what: ["Sealed and dispatched", "Kundi linafungwa na kusafirishwa"], tone: "draft" },
                 { who: ["In the air", "Angani"], what: ["China → Tanzania", "China → Tanzania"], tone: "owed" },
                 { who: ["You", "Wewe"], what: ["Mark the flight arrived", "Weka alama ndege imefika"], tone: "info",
                   note: ["The batch becomes yours to check in.", "Kundi linakuwa jukumu lako kulikagua."] },
@@ -525,7 +644,7 @@ export default {
               rows: [
                 [
                   ["Ticking a flight clean without opening the rows", "Kuweka alama ndege nzima ni salama bila kufungua mistari"],
-                  ["A damaged box enters the warehouse as undamaged.", "Boksi lililoharibika linaingia ghalani kama salama."],
+                  ["A damaged box enters the warehouse as undamaged.", "Boksi lililoharibika linaingia warehouse kama salama."],
                   ["Open each row against the printed manifest.", "Fungua kila mstari ukilinganisha na orodha iliyochapishwa."],
                 ],
                 [
@@ -642,7 +761,7 @@ export default {
       blurb: ["What to remember when everything else is forgotten.", "Cha kukumbuka hata mengine yote yakisahaulika."],
       pages: [
         {
-          title: ["The Dar floor in one page", "Ghala la Dar kwa ukurasa mmoja"],
+          title: ["The Dar floor in one page", "Warehouse la Dar kwa ukurasa mmoja"],
           eyebrow: ["Keep this one", "Hifadhi ukurasa huu"],
           blocks: [
             {

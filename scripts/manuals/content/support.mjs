@@ -4,7 +4,7 @@
 
 export default {
   department: ["Customer Care", "Huduma kwa Wateja"],
-  version: "1.0",
+  version: "2.0",
   labels: {
     version: ["Version", "Toleo"],
     languages: ["Languages", "Lugha"],
@@ -13,7 +13,7 @@ export default {
   },
   languages: "English · Kiswahili",
   audience: "Customer Care desk",
-  issued: "August 2026",
+  issued: ["December 2026", "Desemba 2026"],
   contentsAlt: "Yaliyomo",
 
   callouts: {
@@ -24,6 +24,139 @@ export default {
   },
 
   sections: [
+    {
+      "title": [
+        "What is new in this edition",
+        "Yaliyo mapya kwenye toleo hili"
+      ],
+      "blurb": [
+        "December 2026. What has changed in the system since the August edition, and what it means for your desk.",
+        "Desemba 2026. Kilichobadilika kwenye mfumo tangu toleo la Agosti, na kinachomaanisha kwa kitengo chako."
+      ],
+      "pages": [
+        {
+          "title": [
+            "What changed, part 1",
+            "Mabadiliko, sehemu ya 1"
+          ],
+          "eyebrow": [
+            "Edition 2",
+            "Toleo la 2"
+          ],
+          "blocks": [
+            {
+              "type": "cards",
+              "columns": 2,
+              "items": [
+                {
+                  "label": [
+                    "New",
+                    "Mpya"
+                  ],
+                  "title": [
+                    "A new home screen",
+                    "Ukurasa mpya wa mwanzo"
+                  ],
+                  "body": [
+                    "Your home screen opens on a banner with your desk's name, then quick links, 'Needs your attention' and today's numbers. On a phone it is just the list, with no extra buttons. *Start every day there. The system writes your to-do list; when it is empty, the desk is clear.*",
+                    "Ukurasa wako wa mwanzo unaanza na bango lenye jina la kitengo chako, kisha njia za mkato, 'Yanayohitaji uangalizi wako' na takwimu za leo. Kwenye simu ni orodha tu, bila vitufe vya ziada. *Anza kila siku hapo. Mfumo huandika orodha yako ya kazi; ikiwa ni tupu, kazi imekwisha.*"
+                  ]
+                },
+                {
+                  "label": [
+                    "New",
+                    "Mpya"
+                  ],
+                  "title": [
+                    "Shillings first",
+                    "Shilingi kwanza"
+                  ],
+                  "body": [
+                    "Money is shown in shillings (TSh) first, with the dollar figure beside it. Prices are still set in dollars and every total is added up in shillings, so TSh 20,000 reads exactly 20,000. *Read the TSh figure. The dollar figure is the one printed on the bill.*",
+                    "Pesa huonyeshwa kwa shilingi (TSh) kwanza, na kiasi cha dola kando yake. Bei bado zinawekwa kwa dola, na kila jumla huhesabiwa kwa shilingi, kwa hiyo TSh 20,000 husomeka 20,000 kamili. *Soma kiasi cha TSh. Kiasi cha dola ndicho kilichoandikwa kwenye ankara.*"
+                  ]
+                },
+                {
+                  "label": [
+                    "New",
+                    "Mpya"
+                  ],
+                  "title": [
+                    "Use it as a phone app",
+                    "Itumie kama programu ya simu"
+                  ],
+                  "body": [
+                    "The system can be added to a phone's home screen and opens full screen, like an app. On the sign-in page press Sign in, then 'Get the full-screen app' for the steps for your phone. *Same email and password as on a computer. Nothing to install from a store.*",
+                    "Mfumo unaweza kuwekwa kwenye skrini ya mwanzo ya simu na kufunguka skrini nzima, kama programu. Kwenye ukurasa wa kuingia bonyeza Sign in, kisha 'Get the full-screen app' kuona hatua za simu yako. *Barua pepe na nenosiri ni vile vile kama kwenye kompyuta. Hakuna cha kupakua dukani.*"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": [
+            "What changed, part 2",
+            "Mabadiliko, sehemu ya 2"
+          ],
+          "eyebrow": [
+            "Edition 2",
+            "Toleo la 2"
+          ],
+          "blocks": [
+            {
+              "type": "cards",
+              "columns": 2,
+              "items": [
+                {
+                  "label": [
+                    "New",
+                    "Mpya"
+                  ],
+                  "title": [
+                    "Asking for credit",
+                    "Kuomba mkopo"
+                  ],
+                  "body": [
+                    "Ask for credit from the customer's page or the quick links. Finance approves or refuses; nobody approves their own request. The cargo can be released before it is paid only once Finance says yes. *Never promise credit to a customer before Finance has answered.*",
+                    "Omba mkopo kutoka ukurasa wa mteja au njia za mkato. Fedha huidhinisha au kukataa; hakuna anayeidhinisha ombi lake mwenyewe. Mzigo unaweza kutolewa kabla ya kulipwa tu Fedha ikisema ndiyo. *Usimwahidi mteja mkopo kabla Fedha haijajibu.*"
+                  ]
+                },
+                {
+                  "label": [
+                    "New",
+                    "Mpya"
+                  ],
+                  "title": [
+                    "Requests from the website",
+                    "Maombi kutoka kwenye website"
+                  ],
+                  "body": [
+                    "Bookings and pickup requests made on the website arrive on the Requests page. A request is not cargo: no tracking number exists until the boxes are on the counter in Guangzhou and have been weighed. *Call the customer, confirm, then pass it to the warehouse.*",
+                    "Maombi ya kuweka nafasi na ya kuchukuliwa mzigo yaliyofanywa kwenye website yanafika kwenye ukurasa wa Requests. Ombi si mzigo: hakuna namba ya kufuatilia hadi masanduku yawe kaunta Guangzhou na yapimwe. *Mpigie mteja simu, thibitisha, kisha mpe ghala.*"
+                  ]
+                },
+                {
+                  "label": [
+                    "New",
+                    "Mpya"
+                  ],
+                  "title": [
+                    "The call list",
+                    "Orodha ya kupiga simu"
+                  ],
+                  "body": [
+                    "Payment follow-up is a call list: who owes, how much, for how long, and what to say. Each line has call and WhatsApp buttons, and what you did is written against the customer. *Work it from the oldest debt down.*",
+                    "Payment follow-up ni orodha ya kupiga simu: nani anadaiwa, kiasi gani, kwa muda gani, na la kusema. Kila mstari una vitufe vya kupiga simu na WhatsApp, na ulichofanya huandikwa kwa mteja. *Anza na deni kongwe, kisha shuka chini.*"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+
     {
       title: ["Welcome to the customer desk", "Karibu kwenye kitengo cha wateja"],
       blurb: [
@@ -103,7 +236,7 @@ export default {
               label: ["The one that protects you", "Hili linakulinda"],
               text: [
                 "*Never tell a customer their cargo is released until the pickup note actually exists.* A customer sent to the warehouse too early is turned away at the counter — and it is your name they remember.",
-                "*Usimwambie mteja mzigo wake umeruhusiwa hadi hati ya kuchukua iwepo kweli.* Mteja aliyetumwa ghalani mapema mno anarudishwa kaunta — na jina lako ndilo atakalolikumbuka.",
+                "*Usimwambie mteja mzigo wake umeruhusiwa hadi hati ya kuchukua iwepo kweli.* Mteja aliyetumwa warehouse mapema mno anarudishwa kaunta — na jina lako ndilo atakalolikumbuka.",
               ],
             },
           ],
@@ -348,7 +481,7 @@ export default {
             label: ["Careful", "Kuwa makini"],
             text: [
               "You cannot mark a request *Supplier found* or *Completed* without recording what you found. Goods from around Guangzhou consolidate at the Guangzhou warehouse; electronics from Shenzhen fly out of Hong Kong — telling a customer the wrong one changes what they pay.",
-              "Huwezi kuweka alama *Msambazaji amepatikana* au *Imekamilika* bila kuandika ulichokipata. Bidhaa za maeneo ya Guangzhou hukusanywa ghala la Guangzhou; vifaa vya elektroniki vya Shenzhen husafiri kupitia Hong Kong — kumwambia mteja soko lisilo sahihi kunabadilisha atakacholipa.",
+              "Huwezi kuweka alama *Msambazaji amepatikana* au *Imekamilika* bila kuandika ulichokipata. Bidhaa za maeneo ya Guangzhou hukusanywa warehouse la Guangzhou; vifaa vya elektroniki vya Shenzhen husafiri kupitia Hong Kong — kumwambia mteja soko lisilo sahihi kunabadilisha atakacholipa.",
             ],
           },
         },
@@ -377,8 +510,8 @@ export default {
             {
               type: "flow",
               steps: [
-                { who: ["Guangzhou", "Ghala la Guangzhou"], what: ["Cargo registered and flown", "Mzigo unasajiliwa na kusafirishwa"], tone: "draft" },
-                { who: ["Dar floor", "Ghala la Dar"], what: ["Checked in against the manifest", "Unakaguliwa kwa orodha ya mizigo"], tone: "draft" },
+                { who: ["Guangzhou", "Warehouse la Guangzhou"], what: ["Cargo registered and flown", "Mzigo unasajiliwa na kusafirishwa"], tone: "draft" },
+                { who: ["Dar floor", "Warehouse la Dar"], what: ["Checked in against the manifest", "Unakaguliwa kwa orodha ya mizigo"], tone: "draft" },
                 { who: ["System", "Mfumo"], what: ["Priced automatically as a DRAFT", "Unapangiwa bei kiotomatiki kama RASIMU"], tone: "draft",
                   note: ["Do not quote this figure.", "Usinukuu kiasi hiki."] },
                 { who: ["Finance", "Fedha"], what: ["Confirm the price → a real bill", "Wanathibitisha bei → ankara halisi"], tone: "owed" },
@@ -391,7 +524,7 @@ export default {
                 { who: ["Finance", "Fedha"], what: ["Verify · receipt · pickup note", "Wanathibitisha · risiti · hati ya kuchukua"], tone: "paid" },
                 { who: ["You", "Wewe"], what: ["Tell the customer to collect", "Mwambie mteja aje kuchukua"], tone: "paid",
                   note: ["Only now — the note exists.", "Sasa tu — hati ipo."] },
-                { who: ["Dar floor", "Ghala la Dar"], what: ["Scan · photograph · hand over", "Skani · piga picha · kabidhi"], tone: "paid" },
+                { who: ["Dar floor", "Warehouse la Dar"], what: ["Scan · photograph · hand over", "Skani · piga picha · kabidhi"], tone: "paid" },
               ],
             },
           ],
@@ -449,9 +582,9 @@ export default {
                 [["Quoting a draft", "Kunukuu rasimu"], ["You ask for a figure the business has not agreed. It may change.", "Unaomba kiasi ambacho kampuni haijakubali. Kinaweza kubadilika."], ["Wait for Finance to confirm the price.", "Subiri Fedha wathibitishe bei."]],
                 [["A reference with no attachment", "Namba bila kiambatisho"], ["Finance cannot verify it and sends it back; the customer waits another day.", "Fedha hawawezi kuthibitisha na wanarudisha; mteja anasubiri siku nyingine."], ["Always attach the screenshot or slip.", "Daima ambatisha picha au risiti."]],
                 [["A second claim after a rejection", "Dai la pili baada ya kukataliwa"], ["Two claims on one bill; the system refuses and the record looks like a cover-up.", "Madai mawili kwa ankara moja; mfumo unakataa na kumbukumbu inaonekana kama kuficha."], ["Correct the claim against the same invoice.", "Rekebisha dai kwa ankara ileile."]],
-                [["Telling a customer to collect too early", "Kumwambia mteja aje mapema mno"], ["They travel to the warehouse and are turned away.", "Anasafiri hadi ghalani na kurudishwa."], ["Wait until the cargo shows Ready for pickup.", "Subiri hadi mzigo uonyeshe Tayari kuchukuliwa."]],
+                [["Telling a customer to collect too early", "Kumwambia mteja aje mapema mno"], ["They travel to the warehouse and are turned away.", "Anasafiri hadi warehouse na kurudishwa."], ["Wait until the cargo shows Ready for pickup.", "Subiri hadi mzigo uonyeshe Tayari kuchukuliwa."]],
                 [["Closing a ticket with no resolution", "Kufunga tiketi bila suluhisho"], ["The system refuses — and the next person has no idea what happened.", "Mfumo unakataa — na mtu ajaye hajui kilichotokea."], ["Write what you actually did.", "Andika ulichofanya hasa."]],
-                [["Chasing cargo under investigation", "Kufuatilia mzigo ulio kwenye uchunguzi"], ["You demand money for a box the warehouse cannot find.", "Unadai pesa kwa boksi ambalo ghala haliwezi kulipata."], ["Check Issues & Claims before ringing.", "Kagua Matatizo na Madai kabla ya kupiga simu."]],
+                [["Chasing cargo under investigation", "Kufuatilia mzigo ulio kwenye uchunguzi"], ["You demand money for a box the warehouse cannot find.", "Unadai pesa kwa boksi ambalo warehouse haliwezi kulipata."], ["Check Issues & Claims before ringing.", "Kagua Matatizo na Madai kabla ya kupiga simu."]],
               ],
             },
           ],

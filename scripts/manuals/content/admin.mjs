@@ -6,7 +6,7 @@
 export default {
   department: ["Management", "管理层"],
   lang: "zh",
-  version: "1.0",
+  version: "2.0",
   labels: {
     version: ["Version", "版本"],
     languages: ["Languages", "语言"],
@@ -15,7 +15,7 @@ export default {
   },
   languages: ["English · 简体中文", "简体中文"],
   audience: ["CEO and administrators", "总经理与管理员"],
-  issued: ["August 2026", "2026年8月"],
+  issued: ["December 2026", "2026年12月"],
   contentsAlt: "目录",
 
   callouts: {
@@ -26,6 +26,167 @@ export default {
   },
 
   sections: [
+    {
+      "title": [
+        "What is new in this edition",
+        "本版有哪些新内容"
+      ],
+      "blurb": [
+        "December 2026. What has changed in the system since the August edition, and what it means for your desk.",
+        "2026年12月。自8月版以来系统有哪些变化，对你的岗位意味着什么。"
+      ],
+      "pages": [
+        {
+          "title": [
+            "What changed, part 1",
+            "变化（一）"
+          ],
+          "eyebrow": [
+            "Edition 2",
+            "第2版"
+          ],
+          "blocks": [
+            {
+              "type": "cards",
+              "columns": 2,
+              "items": [
+                {
+                  "label": [
+                    "New",
+                    "新"
+                  ],
+                  "title": [
+                    "A new home screen",
+                    "新的主页"
+                  ],
+                  "body": [
+                    "Your home screen opens on a banner with your desk's name, then quick links, 'Needs your attention' and today's numbers. On a phone it is just the list, with no extra buttons. *Start every day there. The system writes your to-do list; when it is empty, the desk is clear.*",
+                    "主页先显示带有岗位名称的横幅，接着是快捷入口、“需要你处理”和今日数据。手机上只显示事项清单，没有多余按钮。 *每天先看这里。待办清单由系统生成；清单为空，就说明手头的事都处理完了。*"
+                  ]
+                },
+                {
+                  "label": [
+                    "New",
+                    "新"
+                  ],
+                  "title": [
+                    "Shillings first",
+                    "先令优先"
+                  ],
+                  "body": [
+                    "Money is shown in shillings (TSh) first, with the dollar figure beside it. Prices are still set in dollars and every total is added up in shillings, so TSh 20,000 reads exactly 20,000. *Read the TSh figure. The dollar figure is the one printed on the bill.*",
+                    "金额先以坦桑尼亚先令（TSh）显示，美元金额在旁边。价格仍以美元设定，所有合计都按先令累加，所以 TSh 20,000 就显示 20,000，不多不少。 *以 TSh 数字为准；美元数字是账单上印的那一个。*"
+                  ]
+                },
+                {
+                  "label": [
+                    "New",
+                    "新"
+                  ],
+                  "title": [
+                    "Use it as a phone app",
+                    "当手机应用使用"
+                  ],
+                  "body": [
+                    "The system can be added to a phone's home screen and opens full screen, like an app. On the sign-in page press Sign in, then 'Get the full-screen app' for the steps for your phone. *Same email and password as on a computer. Nothing to install from a store.*",
+                    "系统可以添加到手机主屏幕，像应用一样全屏打开。在登录页点“Sign in”，再点“获取全屏应用”，按你手机的提示操作。 *邮箱和密码与电脑上相同，不用到应用商店下载。*"
+                  ]
+                },
+                {
+                  "label": [
+                    "New",
+                    "新"
+                  ],
+                  "title": [
+                    "Who does what",
+                    "老板监督，经理督导，各部门做事"
+                  ],
+                  "body": [
+                    "The Owner oversees, the Manager supervises, and the departments do the work. The Owner and the Manager no longer register cargo, take payments, raise bills or work tickets. They keep every view and every decision: approve, review, sign off, waive, discount, give credit, approve payroll, correct the ledger. *Run the business from the dashboard. Give the work to the desk that owns it.*",
+                    "老板监督，经理督导，各部门做具体工作。老板和经理不再登记货物、收款、开账单或处理工单；他们保留所有查看权限和所有决定权：批准、复核、签批、减免、折扣、赊账、批准工资、更正账本。 *在主页管理经营；具体工作交给负责的岗位。*"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": [
+            "What changed, part 2",
+            "变化（二）"
+          ],
+          "eyebrow": [
+            "Edition 2",
+            "第2版"
+          ],
+          "blocks": [
+            {
+              "type": "cards",
+              "columns": 2,
+              "items": [
+                {
+                  "label": [
+                    "New",
+                    "新"
+                  ],
+                  "title": [
+                    "Only the Owner, only the Manager",
+                    "只有老板、只有经理"
+                  ],
+                  "body": [
+                    "Only the Owner keeps settings, the price book, the exchange rate, opening balances and permanent erasure. Only the Manager keeps staffing and the hands-on exceptions: working a case, correcting a cargo record, undoing an arrival. *If a button is missing, it belongs to the other seat.*",
+                    "只有老板保留系统设置、价目表、汇率、账户期初余额和永久清除。只有经理保留员工管理和需要动手的例外处理：处理案件、更正货物记录、撤销到货。 *看不到某个按钮，说明那是另一个岗位的权限。*"
+                  ]
+                },
+                {
+                  "label": [
+                    "New",
+                    "新"
+                  ],
+                  "title": [
+                    "The Manager's screens",
+                    "经理的页面"
+                  ],
+                  "body": [
+                    "The Manager opens the same executive dashboard, plus Pending approvals (four queues, with the age of the oldest item), Reconciliation (five checks, each asking one question two ways), Payroll, and the Management report. *Approving books no money by itself. It unlocks the payment.*",
+                    "经理打开的是同一个管理层主页，另有：待审批事项（四个队列，并显示最久那一项已等了多久）、对账（五项检查，每项用两条路径问同一个问题）、工资单和管理层报告。 *批准本身不入账，只是解锁付款。*"
+                  ]
+                },
+                {
+                  "label": [
+                    "New",
+                    "新"
+                  ],
+                  "title": [
+                    "Payroll and credit",
+                    "工资与赊账"
+                  ],
+                  "body": [
+                    "Finance prepares payroll; the Manager or the Owner approves and pays it, and nobody approves a run they prepared. Credit is asked for by Customer Care and approved by Finance. *You approve the month by reading the names, not a total.*",
+                    "工资由财务准备，经理或老板批准并支付，谁也不能批准自己准备的工资单。赊账由客服申请、财务批准。 *批准工资，要看每个人的明细，而不是只看合计。*"
+                  ]
+                },
+                {
+                  "label": [
+                    "New",
+                    "新"
+                  ],
+                  "title": [
+                    "The 3–5 day promise",
+                    "3–5天承诺"
+                  ],
+                  "body": [
+                    "The promise to customers is 3–5 days. The 'Within the promise' figure on the dashboards counts cargo that reached the Dar warehouse within 5 days of being handed over in China. *It measures the leg the customer counts, not the flight alone.*",
+                    "对客户的承诺是 3–5 天。主页上的“承诺内到达”数字，统计的是从中国交接起 5 天内到达达市仓的货物。 *它衡量的是客户计算的那一段时间，而不只是飞行时间。*"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+
     {
       title: ["The chair that answers for everything", "对全公司负责的岗位"],
       blurb: [

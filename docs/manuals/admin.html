@@ -31,7 +31,7 @@ body{color:var(--paper-ink);font-family:var(--body);
 @page{size:A4 portrait;margin:0}
 
 .page{position:relative;width:210mm;height:296.6mm;overflow:hidden;
-  padding:17mm 16mm 13mm;background:var(--paper);display:flex;flex-direction:column;
+  padding:16mm 16mm 10mm;background:var(--paper);display:flex;flex-direction:column;
   page-break-after:always;break-after:page}
 .page:last-of-type{page-break-after:auto;break-after:auto}
 
@@ -61,31 +61,39 @@ th .alt-inline{color:var(--paper-muted)}
 .hair{height:1px;background:var(--paper-line)}
 
 .head{display:flex;flex-direction:column;gap:2.5mm;margin-bottom:6mm}
-.foot{margin-top:auto;padding-top:4mm;border-top:1px solid var(--paper-line);
-  display:flex;justify-content:space-between;align-items:baseline}
+.foot{margin-top:auto;padding-top:3.2mm;border-top:1px solid var(--paper-line);
+  display:flex;flex-direction:column;gap:1.4mm}
+.foot-row{display:flex;justify-content:space-between;align-items:baseline}
 .foot span{font-family:var(--narrow);font-size:7.5pt;letter-spacing:.14em;
   text-transform:uppercase;color:var(--paper-muted)}
+.foot .credit{font-family:var(--body);font-size:6.6pt;letter-spacing:.03em;text-transform:none;
+  color:var(--paper-muted);opacity:.9}
+.foot .credit b{color:var(--paper-ink);font-weight:600}
 
 /* --- cover --------------------------------------------------------------- */
 .cover{background:var(--ink);color:var(--fg);padding:0;justify-content:flex-end}
-.cover::before{content:"";position:absolute;inset:0;
-  background:radial-gradient(120% 80% at 78% 12%,rgba(24,42,72,.95) 0%,rgba(11,18,32,0) 62%)}
-.cover-art{position:absolute;top:0;right:0;width:150mm;height:150mm;opacity:.5}
-.cover-inner{position:relative;padding:0 18mm 20mm;display:flex;flex-direction:column;gap:6mm}
-.cover .brand{display:flex;align-items:center;gap:3mm;margin-bottom:auto;padding-top:18mm}
-.cover .brand-name{font-family:var(--display);font-weight:600;font-size:15pt;letter-spacing:-.01em}
-.cover .brand-name span{color:var(--signal)}
+.cover-scene{position:absolute;left:0;top:0;width:210mm;height:190mm;
+  background:url(assets/cover-scene.jpg) center top/210mm auto no-repeat;
+  -webkit-mask-image:linear-gradient(#000 52%,transparent);mask-image:linear-gradient(#000 52%,transparent)}
+.cover-shade{position:absolute;left:0;top:0;width:210mm;height:190mm;
+  background:linear-gradient(rgba(11,18,32,.62),rgba(11,18,32,0) 36%)}
+.cover-inner{position:relative;padding:0 18mm 15mm;display:flex;flex-direction:column;gap:5mm}
+.cover .brand{display:flex;flex-direction:column;gap:2.6mm;margin-bottom:auto;padding-top:15mm}
+.cover .brand-logo{height:21mm;width:auto;align-self:flex-start}
 .cover .brand-sub{font-family:var(--narrow);font-size:8pt;letter-spacing:.28em;
-  text-transform:uppercase;color:var(--muted)}
-.cover h1{font-size:42pt;color:#fff}
+  text-transform:uppercase;color:#c9d3e4}
+.cover h1{font-size:44pt;color:#fff}
 .cover .dept-alt{font-family:var(--display);font-size:24pt;color:var(--muted);margin-top:-2mm}
 .cover .kicker{font-family:var(--narrow);font-size:11pt;letter-spacing:.24em;
-  text-transform:uppercase;color:var(--signal)}
-.cover .meta{display:flex;gap:8mm;padding-top:5mm;border-top:1px solid rgba(255,255,255,.14)}
+  text-transform:uppercase;color:#ff3b47}
+.cover .meta{display:flex;gap:8mm;padding-top:5mm;border-top:1px solid rgba(255,255,255,.18)}
 .cover .meta div{display:flex;flex-direction:column;gap:1mm}
 .cover .meta .k{font-family:var(--narrow);font-size:7.5pt;letter-spacing:.16em;
   text-transform:uppercase;color:var(--dim)}
 .cover .meta .v{font-size:10pt;color:var(--fg)}
+.cover .by{display:flex;flex-direction:column;gap:.8mm;margin-top:1mm;font-size:8.6pt;color:#c9d3e4}
+.cover .by b{font-family:var(--display);font-size:11.5pt;color:#fff;font-weight:600}
+.cover .by .site{color:#9fd0ff}
 
 /* --- section divider ----------------------------------------------------- */
 .divider{background:var(--navy);color:#fff;justify-content:center;gap:4mm}
@@ -197,33 +205,22 @@ p{line-height:1.8}
 .mono,td,.example-hd .v{word-break:normal;overflow-wrap:break-word}
 </style>
 <section class="page cover">
-  <svg class="cover-art" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <circle cx="230" cy="150" r="120" stroke="#26344f" stroke-width="1"/>
-  <circle cx="230" cy="150" r="88" stroke="#26344f" stroke-width="1"/>
-  <circle cx="230" cy="150" r="56" stroke="#26344f" stroke-width="1"/>
-  <ellipse cx="230" cy="150" rx="120" ry="44" stroke="#26344f" stroke-width="1"/>
-  <ellipse cx="230" cy="150" rx="120" ry="86" stroke="#26344f" stroke-width="1"/>
-  <path d="M110 250 C170 205, 250 150, 350 92" stroke="#d81e2a" stroke-width="2"
-        stroke-linecap="round" stroke-dasharray="5 7"/>
-  <circle cx="110" cy="250" r="4.5" fill="#d81e2a"/>
-  <path d="M336 84 l22 8 -18 14 -2 -10 -12 -4z" fill="#d81e2a"/>
-</svg>
+  <div class="cover-scene"></div><div class="cover-shade"></div>
   <div class="cover-inner">
     <div class="brand">
-      <div>
-        <div class="brand-name"><span>Target</span> Express</div>
-        <div class="brand-sub">航空货运 · 中国至坦桑尼亚</div>
-      </div>
+      <img class="brand-logo" src="assets/logo-night.svg" alt="Target Express Air Cargo">
+      <div class="brand-sub">航空货运 · 中国至坦桑尼亚</div>
     </div>
     <div class="kicker">员工培训手册</div>
     <h1>管理层</h1>
     
     <div class="meta">
-      <div><span class="k">版本</span><span class="v">1.0</span></div>
+      <div><span class="k">版本</span><span class="v">2.0</span></div>
       <div><span class="k">语言</span><span class="v">简体中文</span></div>
       <div><span class="k">适用对象</span><span class="v">总经理与管理员</span></div>
-      <div><span class="k">签发</span><span class="v">2026年8月</span></div>
+      <div><span class="k">签发</span><span class="v">2026年12月</span></div>
     </div>
+    <div class="by"><span>开发者 <b>Nino</b></span><span class="site">www.casynino.com</span><span>坦桑尼亚 +255 752 828 082 · 中国 +86 155 2761 0603</span></div>
   </div>
 </section>
 <section class="page">
@@ -236,54 +233,143 @@ p{line-height:1.8}
   <div class="contents">
     <div class="toc-row">
       <span class="n">01</span>
-      <span class="t">对全公司负责的岗位</span>
+      <span class="t">本版有哪些新内容</span>
       <span class="pg">03</span>
     </div><div class="toc-row">
       <span class="n">02</span>
-      <span class="t">登录系统</span>
+      <span class="t">对全公司负责的岗位</span>
       <span class="pg">06</span>
     </div><div class="toc-row">
       <span class="n">03</span>
-      <span class="t">管理层仪表盘</span>
-      <span class="pg">08</span>
+      <span class="t">登录系统</span>
+      <span class="pg">09</span>
     </div><div class="toc-row">
       <span class="n">04</span>
-      <span class="t">侧边栏逐项说明</span>
-      <span class="pg">10</span>
+      <span class="t">管理层仪表盘</span>
+      <span class="pg">11</span>
     </div><div class="toc-row">
       <span class="n">05</span>
-      <span class="t">各界面详解</span>
-      <span class="pg">12</span>
+      <span class="t">侧边栏逐项说明</span>
+      <span class="pg">13</span>
     </div><div class="toc-row">
       <span class="n">06</span>
-      <span class="t">完整流程</span>
-      <span class="pg">19</span>
+      <span class="t">各界面详解</span>
+      <span class="pg">15</span>
     </div><div class="toc-row">
       <span class="n">07</span>
-      <span class="t">实例演练</span>
-      <span class="pg">21</span>
+      <span class="t">完整流程</span>
+      <span class="pg">22</span>
     </div><div class="toc-row">
       <span class="n">08</span>
-      <span class="t">出问题的时候</span>
-      <span class="pg">23</span>
+      <span class="t">实例演练</span>
+      <span class="pg">24</span>
     </div><div class="toc-row">
       <span class="n">09</span>
-      <span class="t">把工作做好</span>
-      <span class="pg">25</span>
+      <span class="t">出问题的时候</span>
+      <span class="pg">26</span>
     </div><div class="toc-row">
       <span class="n">10</span>
-      <span class="t">常见问题</span>
-      <span class="pg">27</span>
+      <span class="t">把工作做好</span>
+      <span class="pg">28</span>
     </div><div class="toc-row">
       <span class="n">11</span>
+      <span class="t">常见问题</span>
+      <span class="pg">30</span>
+    </div><div class="toc-row">
+      <span class="n">12</span>
       <span class="t">小结</span>
-      <span class="pg">29</span>
+      <span class="pg">32</span>
     </div>
   </div>
-  <div class="foot"><span>管理层</span><span>目录</span></div>
+  <div class="foot"><div class="foot-row"><span>管理层</span><span>目录</span></div><div class="credit">开发者 <b>Nino</b> · www.casynino.com · 坦桑尼亚 +255 752 828 082 · 中国 +86 155 2761 0603</div></div>
 </section>
 <section class="page divider">
   <div class="num">01</div>
+  <h1>本版有哪些新内容</h1>
+  
+  <p>2026年12月。自8月版以来系统有哪些变化，对你的岗位意味着什么。</p>
+  
+</section>
+<section class="page">
+  <div class="head">
+    <div class="eyebrow">第2版</div>
+    <h2 class="bihead">
+    <span class="en">变化（一）</span>
+    
+  </h2>
+  </div>
+  <div class="cards two"><div class="card">
+          <span class="label">新</span>
+          <h3>新的主页</h3>
+          
+          <div class="bi ">
+    <p class="en">主页先显示带有岗位名称的横幅，接着是快捷入口、“需要你处理”和今日数据。手机上只显示事项清单，没有多余按钮。 <b>每天先看这里。待办清单由系统生成；清单为空，就说明手头的事都处理完了。</b></p>
+  </div>
+        </div><div class="card">
+          <span class="label">新</span>
+          <h3>先令优先</h3>
+          
+          <div class="bi ">
+    <p class="en">金额先以坦桑尼亚先令（TSh）显示，美元金额在旁边。价格仍以美元设定，所有合计都按先令累加，所以 TSh 20,000 就显示 20,000，不多不少。 <b>以 TSh 数字为准；美元数字是账单上印的那一个。</b></p>
+  </div>
+        </div><div class="card">
+          <span class="label">新</span>
+          <h3>当手机应用使用</h3>
+          
+          <div class="bi ">
+    <p class="en">系统可以添加到手机主屏幕，像应用一样全屏打开。在登录页点“Sign in”，再点“获取全屏应用”，按你手机的提示操作。 <b>邮箱和密码与电脑上相同，不用到应用商店下载。</b></p>
+  </div>
+        </div><div class="card">
+          <span class="label">新</span>
+          <h3>老板监督，经理督导，各部门做事</h3>
+          
+          <div class="bi ">
+    <p class="en">老板监督，经理督导，各部门做具体工作。老板和经理不再登记货物、收款、开账单或处理工单；他们保留所有查看权限和所有决定权：批准、复核、签批、减免、折扣、赊账、批准工资、更正账本。 <b>在主页管理经营；具体工作交给负责的岗位。</b></p>
+  </div>
+        </div></div>
+  <div class="foot"><div class="foot-row"><span>变化（一）</span><span>04</span></div><div class="credit">开发者 <b>Nino</b> · www.casynino.com · 坦桑尼亚 +255 752 828 082 · 中国 +86 155 2761 0603</div></div>
+</section>
+<section class="page">
+  <div class="head">
+    <div class="eyebrow">第2版</div>
+    <h2 class="bihead">
+    <span class="en">变化（二）</span>
+    
+  </h2>
+  </div>
+  <div class="cards two"><div class="card">
+          <span class="label">新</span>
+          <h3>只有老板、只有经理</h3>
+          
+          <div class="bi ">
+    <p class="en">只有老板保留系统设置、价目表、汇率、账户期初余额和永久清除。只有经理保留员工管理和需要动手的例外处理：处理案件、更正货物记录、撤销到货。 <b>看不到某个按钮，说明那是另一个岗位的权限。</b></p>
+  </div>
+        </div><div class="card">
+          <span class="label">新</span>
+          <h3>经理的页面</h3>
+          
+          <div class="bi ">
+    <p class="en">经理打开的是同一个管理层主页，另有：待审批事项（四个队列，并显示最久那一项已等了多久）、对账（五项检查，每项用两条路径问同一个问题）、工资单和管理层报告。 <b>批准本身不入账，只是解锁付款。</b></p>
+  </div>
+        </div><div class="card">
+          <span class="label">新</span>
+          <h3>工资与赊账</h3>
+          
+          <div class="bi ">
+    <p class="en">工资由财务准备，经理或老板批准并支付，谁也不能批准自己准备的工资单。赊账由客服申请、财务批准。 <b>批准工资，要看每个人的明细，而不是只看合计。</b></p>
+  </div>
+        </div><div class="card">
+          <span class="label">新</span>
+          <h3>3–5天承诺</h3>
+          
+          <div class="bi ">
+    <p class="en">对客户的承诺是 3–5 天。主页上的“承诺内到达”数字，统计的是从中国交接起 5 天内到达达市仓的货物。 <b>它衡量的是客户计算的那一段时间，而不只是飞行时间。</b></p>
+  </div>
+        </div></div>
+  <div class="foot"><div class="foot-row"><span>变化（二）</span><span>05</span></div><div class="credit">开发者 <b>Nino</b> · www.casynino.com · 坦桑尼亚 +255 752 828 082 · 中国 +86 155 2761 0603</div></div>
+</section>
+<section class="page divider">
+  <div class="num">02</div>
   <h1>对全公司负责的岗位</h1>
   
   <p>一个岗位同时对广州仓、达市仓、财务和客服负责。</p>
@@ -317,7 +403,7 @@ p{line-height:1.8}
         </div></div>
 <table><tr><th>你的一天</th><th>含义</th></tr>
         <tr><td class="k">进入管理层视图</td><td class="">其他角色看不到的仪表盘。</td></tr><tr><td class="k">看需要你决定的事</td><td class="">按负责解决的岗位分组，按严重程度排序。</td></tr><tr><td class="k">扫视各个岗位</td><td class="">四张卡片。看问题描述，而不是数字。</td></tr><tr><td class="k">处理案件决定</td><td class="">赔偿和指派只有你能做。</td></tr><tr><td class="k">签批大额支出</td><td class="">审批本身不入账。它只是解锁付款。</td></tr><tr><td class="k">查看经营状况</td><td class="">可用现金，以及公司实际赚了多少。</td></tr></table>
-  <div class="foot"><span>这个岗位的职责</span><span>04</span></div>
+  <div class="foot"><div class="foot-row"><span>这个岗位的职责</span><span>07</span></div><div class="credit">开发者 <b>Nino</b> · www.casynino.com · 坦桑尼亚 +255 752 828 082 · 中国 +86 155 2761 0603</div></div>
 </section>
 <section class="page">
   <div class="head">
@@ -351,10 +437,10 @@ p{line-height:1.8}
   </div>
     </div>
   </div>
-  <div class="foot"><span>你的权限范围</span><span>05</span></div>
+  <div class="foot"><div class="foot-row"><span>你的权限范围</span><span>08</span></div><div class="credit">开发者 <b>Nino</b> · www.casynino.com · 坦桑尼亚 +255 752 828 082 · 中国 +86 155 2761 0603</div></div>
 </section>
 <section class="page divider">
-  <div class="num">02</div>
+  <div class="num">03</div>
   <h1>登录系统</h1>
   
   <p>一个网址、一个账号，以及别人没有的视角。</p>
@@ -411,10 +497,10 @@ p{line-height:1.8}
   </div>
     </div>
   </div>
-  <div class="foot"><span>登录界面</span><span>07</span></div>
+  <div class="foot"><div class="foot-row"><span>登录界面</span><span>10</span></div><div class="credit">开发者 <b>Nino</b> · www.casynino.com · 坦桑尼亚 +255 752 828 082 · 中国 +86 155 2761 0603</div></div>
 </section>
 <section class="page divider">
-  <div class="num">03</div>
+  <div class="num">04</div>
   <h1>管理层仪表盘</h1>
   
   <p>一次看清所有岗位，突出的是问题而不是总数。</p>
@@ -479,10 +565,10 @@ p{line-height:1.8}
   </div>
     </div>
   </div>
-  <div class="foot"><span>首页逐块讲解</span><span>09</span></div>
+  <div class="foot"><div class="foot-row"><span>首页逐块讲解</span><span>12</span></div><div class="credit">开发者 <b>Nino</b> · www.casynino.com · 坦桑尼亚 +255 752 828 082 · 中国 +86 155 2761 0603</div></div>
 </section>
 <section class="page divider">
-  <div class="num">04</div>
+  <div class="num">05</div>
   <h1>侧边栏逐项说明</h1>
   
   <p>你可以进入所有界面。以下是只有你能使用的。</p>
@@ -498,10 +584,10 @@ p{line-height:1.8}
   </div>
   <table><tr><th>菜单</th><th>它是什么，何时使用</th></tr>
         <tr><td class="k">/app/exceptions</td><td class="">批准赔付和指派案件。只有你能做。</td></tr><tr><td class="k">/app/finance/expenses</td><td class="">在支付前签批超额支出。</td></tr><tr><td class="k">/app/finance/reports</td><td class="">公司实际盈利，按两种口径列示。连财务都看不到。</td></tr><tr><td class="k">/app/admin/users</td><td class="">账号、角色、密码和权限。你不能修改自己的。</td></tr><tr><td class="k">/app/admin/deleted</td><td class="">恢复已删除记录，或在满足四个条件下永久清除。</td></tr><tr><td class="k">/app/admin/settings</td><td class="">收款账户、办公地址和电话——即客户看到的信息。</td></tr><tr><td class="k">/app/finance/pricing</td><td class="">全公司所有报价的来源费率表。</td></tr><tr><td class="k">/app/admin/markets</td><td class="">客服查阅的市场目录。</td></tr><tr><td class="k">/app/admin/audit</td><td class="">每一项特权操作。只增不改，对你也一样。</td></tr><tr><td class="k">/app/finance</td><td class="">可用现金，由账目推导得出，从不手工填写。</td></tr></table>
-  <div class="foot"><span>只有你能使用的界面</span><span>11</span></div>
+  <div class="foot"><div class="foot-row"><span>只有你能使用的界面</span><span>14</span></div><div class="credit">开发者 <b>Nino</b> · www.casynino.com · 坦桑尼亚 +255 752 828 082 · 中国 +86 155 2761 0603</div></div>
 </section>
 <section class="page divider">
-  <div class="num">05</div>
+  <div class="num">06</div>
   <h1>各界面详解</h1>
   
   <p>截图、每个控件、以及它存在的原因。</p>
@@ -558,7 +644,7 @@ p{line-height:1.8}
   </div>
     </div>
   </div>
-  <div class="foot"><span>问题与索赔——只有你能做的决定</span><span>13</span></div>
+  <div class="foot"><div class="foot-row"><span>问题与索赔——只有你能做的决定</span><span>16</span></div><div class="credit">开发者 <b>Nino</b> · www.casynino.com · 坦桑尼亚 +255 752 828 082 · 中国 +86 155 2761 0603</div></div>
 </section>
 <section class="page">
   <div class="head">
@@ -587,7 +673,7 @@ p{line-height:1.8}
   </div>
     </div>
   </div>
-  <div class="foot"><span>损益表——财务也看不到的报表</span><span>14</span></div>
+  <div class="foot"><div class="foot-row"><span>损益表——财务也看不到的报表</span><span>17</span></div><div class="credit">开发者 <b>Nino</b> · www.casynino.com · 坦桑尼亚 +255 752 828 082 · 中国 +86 155 2761 0603</div></div>
 </section>
 <section class="page">
   <div class="head">
@@ -640,7 +726,7 @@ p{line-height:1.8}
   </div>
     </div>
   </div>
-  <div class="foot"><span>员工——人员与权限</span><span>15</span></div>
+  <div class="foot"><div class="foot-row"><span>员工——人员与权限</span><span>18</span></div><div class="credit">开发者 <b>Nino</b> · www.casynino.com · 坦桑尼亚 +255 752 828 082 · 中国 +86 155 2761 0603</div></div>
 </section>
 <section class="page">
   <div class="head">
@@ -669,7 +755,7 @@ p{line-height:1.8}
   </div>
     </div>
   </div>
-  <div class="foot"><span>已删除记录——恢复或清除</span><span>16</span></div>
+  <div class="foot"><div class="foot-row"><span>已删除记录——恢复或清除</span><span>19</span></div><div class="credit">开发者 <b>Nino</b> · www.casynino.com · 坦桑尼亚 +255 752 828 082 · 中国 +86 155 2761 0603</div></div>
 </section>
 <section class="page">
   <div class="head">
@@ -698,7 +784,7 @@ p{line-height:1.8}
   </div>
     </div>
   </div>
-  <div class="foot"><span>公司设置与价格</span><span>17</span></div>
+  <div class="foot"><div class="foot-row"><span>公司设置与价格</span><span>20</span></div><div class="credit">开发者 <b>Nino</b> · www.casynino.com · 坦桑尼亚 +255 752 828 082 · 中国 +86 155 2761 0603</div></div>
 </section>
 <section class="page">
   <div class="head">
@@ -727,10 +813,10 @@ p{line-height:1.8}
   </div>
     </div>
   </div>
-  <div class="foot"><span>审计日志——解决争议</span><span>18</span></div>
+  <div class="foot"><div class="foot-row"><span>审计日志——解决争议</span><span>21</span></div><div class="credit">开发者 <b>Nino</b> · www.casynino.com · 坦桑尼亚 +255 752 828 082 · 中国 +86 155 2761 0603</div></div>
 </section>
 <section class="page divider">
-  <div class="num">06</div>
+  <div class="num">07</div>
   <h1>完整流程</h1>
   
   <p>你下面每个岗位在做什么，以及你的位置。</p>
@@ -850,10 +936,10 @@ p{line-height:1.8}
             
           </div>
         </div></div>
-  <div class="foot"><span>十五步，五个部门</span><span>20</span></div>
+  <div class="foot"><div class="foot-row"><span>十五步，五个部门</span><span>23</span></div><div class="credit">开发者 <b>Nino</b> · www.casynino.com · 坦桑尼亚 +255 752 828 082 · 中国 +86 155 2761 0603</div></div>
 </section>
 <section class="page divider">
-  <div class="num">07</div>
+  <div class="num">08</div>
   <h1>实例演练</h1>
   
   <p>一票货，以及你介入的两个环节。</p>
@@ -870,10 +956,10 @@ p{line-height:1.8}
   <div class="example-hd"><div><div class="k">客户</div><div class="v">John Peter</div></div><div><div class="k">运单号</div><div class="v">TX-000042</div></div><div><div class="k">账单</div><div class="v">USD 48.60</div></div><div><div class="k">索赔</div><div class="v">USD 180.00</div></div></div>
 <table><tr><th>阶段</th><th>你做什么</th></tr>
         <tr><td class="k">一箱货缺失</td><td class="">达市仓找不到 John 两箱货中的一箱。他们点击“未找到货物”，写明查找位置，系统自动开立案件。系统会通知你；他们无权决定。</td></tr><tr><td class="k">你介入调查</td><td class="">你打开问题与索赔，查看广州的照片和入库记录，并把案件指派给具体负责人，避免无人负责。</td></tr><tr><td class="k">你批准</td><td class="">确认该箱确实丢失。你批准赔偿 180 美元。<b>此操作不入账</b>——它只是为财务解锁付款。</td></tr><tr><td class="k">财务付款</td><td class="">财务从指定账户支付。此时资金才真正流出公司。</td></tr><tr><td class="k">你复核</td><td class="">你打开审计日志，确认两个环节都已完成：你的批准，和财务的付款。两条记录、两个姓名、两个时间戳。</td></tr></table>
-  <div class="foot"><span>TX-000042 · 一次索赔与一笔支出</span><span>22</span></div>
+  <div class="foot"><div class="foot-row"><span>TX-000042 · 一次索赔与一笔支出</span><span>25</span></div><div class="credit">开发者 <b>Nino</b> · www.casynino.com · 坦桑尼亚 +255 752 828 082 · 中国 +86 155 2761 0603</div></div>
 </section>
 <section class="page divider">
-  <div class="num">08</div>
+  <div class="num">09</div>
   <h1>出问题的时候</h1>
   
   <p>这个岗位真正会犯的错误。</p>
@@ -889,10 +975,10 @@ p{line-height:1.8}
   </div>
   <table><tr><th>错误</th><th>后果</th><th>怎么做</th></tr>
         <tr><td class="k">替别的岗位做事</td><td class="">你的名字出现在本该属于他们的记录中。</td><td class="">退回给负责该事项的岗位。</td></tr><tr><td class="k">只看数字，不看问题描述</td><td class="">忙碌但正常的岗位看起来像危机；真正的问题被忽略。</td><td class="">看数字下面那行说明。</td></tr><tr><td class="k">把现金口径当作利润</td><td class="">收回大额欠款的月份看起来不错，实际业务却在亏损。</td><td class="">两种口径都看，并说明你指的是哪一种。</td></tr><tr><td class="k">先令卡片与美元卡片相比</td><td class="">结论会相差上千倍。</td><td class="">以先令为主；美元金额是账单上的数字。</td></tr><tr><td class="k">把批准当作付款</td><td class="">你以为钱已经付了，其实没有，或者相反。</td><td class="">批准后，再确认财务确实已付款。</td></tr><tr><td class="k">为整理而清空收款账户</td><td class="">会被拒绝——否则账单将无处付款。</td><td class="">先添加新账户，再删除旧账户。</td></tr></table>
-  <div class="foot"><span>常见错误</span><span>24</span></div>
+  <div class="foot"><div class="foot-row"><span>常见错误</span><span>27</span></div><div class="credit">开发者 <b>Nino</b> · www.casynino.com · 坦桑尼亚 +255 752 828 082 · 中国 +86 155 2761 0603</div></div>
 </section>
 <section class="page divider">
-  <div class="num">09</div>
+  <div class="num">10</div>
   <h1>把工作做好</h1>
   
   <p>让整份记录值得信任的习惯。</p>
@@ -949,10 +1035,10 @@ p{line-height:1.8}
     <p class="en">只增不改，对你也一样。若有错误，新增记录——绝不修改。</p>
   </div>
         </div></div>
-  <div class="foot"><span>最佳实践</span><span>26</span></div>
+  <div class="foot"><div class="foot-row"><span>最佳实践</span><span>29</span></div><div class="credit">开发者 <b>Nino</b> · www.casynino.com · 坦桑尼亚 +255 752 828 082 · 中国 +86 155 2761 0603</div></div>
 </section>
 <section class="page divider">
-  <div class="num">10</div>
+  <div class="num">11</div>
   <h1>常见问题</h1>
   
   <p>第一个月里最常出现的问题。</p>
@@ -968,10 +1054,10 @@ p{line-height:1.8}
   </div>
   <table><tr><th>问题</th><th>解答</th></tr>
         <tr><td class="k">为什么我不能停用自己的账号？</td><td class="">因为那会让公司无法再进入自己的系统。系统会明确拒绝。</td></tr><tr><td class="k">我能修改审计日志里的错误吗？</td><td class="">不能——包括你。请新增一条说明记录。正是这种不可修改性让日志有价值。</td></tr><tr><td class="k">为什么财务看不到利润报表？</td><td class="">刻意不开放。财务负责记账；利润是所有者向他们提问的内容。</td></tr><tr><td class="k">如何修改对客户的收费？</td><td class="">在价格配置页修改。改后货物、账单、追踪和报表都会随之更新。</td></tr><tr><td class="k">有员工今天离职了。</td><td class="">在员工页停用其权限。其记录和所有操作历史都会保留。</td></tr><tr><td class="k">我能删除某个客户的全部历史吗？</td><td class="">不能，也不应该想这么做。永久清除会拒绝任何有账单的记录。</td></tr></table>
-  <div class="foot"><span>常见问答</span><span>28</span></div>
+  <div class="foot"><div class="foot-row"><span>常见问答</span><span>31</span></div><div class="credit">开发者 <b>Nino</b> · www.casynino.com · 坦桑尼亚 +255 752 828 082 · 中国 +86 155 2761 0603</div></div>
 </section>
 <section class="page divider">
-  <div class="num">11</div>
+  <div class="num">12</div>
   <h1>小结</h1>
   
   <p>即使其他都忘了，也要记住这些。</p>
@@ -1016,5 +1102,5 @@ p{line-height:1.8}
   </div>
     </div>
   </div>
-  <div class="foot"><span>一页看懂这个岗位</span><span>30</span></div>
+  <div class="foot"><div class="foot-row"><span>一页看懂这个岗位</span><span>33</span></div><div class="credit">开发者 <b>Nino</b> · www.casynino.com · 坦桑尼亚 +255 752 828 082 · 中国 +86 155 2761 0603</div></div>
 </section>

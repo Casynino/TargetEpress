@@ -6,7 +6,7 @@
 export default {
   department: ["China Warehouse", "中国仓库"],
   lang: "zh",
-  version: "1.0",
+  version: "2.0",
   labels: {
     version: ["Version", "版本"],
     languages: ["Languages", "语言"],
@@ -15,7 +15,7 @@ export default {
   },
   languages: ["English · 简体中文", "简体中文"],
   audience: ["Guangzhou floor staff", "广州仓现场员工"],
-  issued: ["August 2026", "2026年8月"],
+  issued: ["December 2026", "2026年12月"],
   contentsAlt: "目录",
 
   callouts: {
@@ -26,6 +26,139 @@ export default {
   },
 
   sections: [
+    {
+      "title": [
+        "What is new in this edition",
+        "本版有哪些新内容"
+      ],
+      "blurb": [
+        "December 2026. What has changed in the system since the August edition, and what it means for your desk.",
+        "2026年12月。自8月版以来系统有哪些变化，对你的岗位意味着什么。"
+      ],
+      "pages": [
+        {
+          "title": [
+            "What changed, part 1",
+            "变化（一）"
+          ],
+          "eyebrow": [
+            "Edition 2",
+            "第2版"
+          ],
+          "blocks": [
+            {
+              "type": "cards",
+              "columns": 2,
+              "items": [
+                {
+                  "label": [
+                    "New",
+                    "新"
+                  ],
+                  "title": [
+                    "A new home screen",
+                    "新的主页"
+                  ],
+                  "body": [
+                    "Your home screen opens on a banner with your desk's name, then quick links, 'Needs your attention' and today's numbers. On a phone it is just the list, with no extra buttons. *Start every day there. The system writes your to-do list; when it is empty, the desk is clear.*",
+                    "主页先显示带有岗位名称的横幅，接着是快捷入口、“需要你处理”和今日数据。手机上只显示事项清单，没有多余按钮。 *每天先看这里。待办清单由系统生成；清单为空，就说明手头的事都处理完了。*"
+                  ]
+                },
+                {
+                  "label": [
+                    "New",
+                    "新"
+                  ],
+                  "title": [
+                    "Shillings first",
+                    "先令优先"
+                  ],
+                  "body": [
+                    "Money is shown in shillings (TSh) first, with the dollar figure beside it. Prices are still set in dollars and every total is added up in shillings, so TSh 20,000 reads exactly 20,000. *Read the TSh figure. The dollar figure is the one printed on the bill.*",
+                    "金额先以坦桑尼亚先令（TSh）显示，美元金额在旁边。价格仍以美元设定，所有合计都按先令累加，所以 TSh 20,000 就显示 20,000，不多不少。 *以 TSh 数字为准；美元数字是账单上印的那一个。*"
+                  ]
+                },
+                {
+                  "label": [
+                    "New",
+                    "新"
+                  ],
+                  "title": [
+                    "Use it as a phone app",
+                    "当手机应用使用"
+                  ],
+                  "body": [
+                    "The system can be added to a phone's home screen and opens full screen, like an app. On the sign-in page press Sign in, then 'Get the full-screen app' for the steps for your phone. *Same email and password as on a computer. Nothing to install from a store.*",
+                    "系统可以添加到手机主屏幕，像应用一样全屏打开。在登录页点“Sign in”，再点“获取全屏应用”，按你手机的提示操作。 *邮箱和密码与电脑上相同，不用到应用商店下载。*"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": [
+            "What changed, part 2",
+            "变化（二）"
+          ],
+          "eyebrow": [
+            "Edition 2",
+            "第2版"
+          ],
+          "blocks": [
+            {
+              "type": "cards",
+              "columns": 2,
+              "items": [
+                {
+                  "label": [
+                    "New",
+                    "新"
+                  ],
+                  "title": [
+                    "Whose record is it?",
+                    "货物记录归谁"
+                  ],
+                  "body": [
+                    "Cargo that has not yet landed in Dar (ready to depart, in transit) is Guangzhou's record: you can correct or cancel it. Once it lands, the record belongs to Dar es Salaam and the change is one-way. *Fix mistakes before the flight lands. After that, ask Dar or the Manager.*",
+                    "还没有到达达市的货物（待发出、运输中）是广州仓的记录：可以更正或取消。货物落地后，记录归达累斯萨拉姆仓，交接不可逆。 *要改就趁航班落地之前改；落地之后，请联系达市仓或经理。*"
+                  ]
+                },
+                {
+                  "label": [
+                    "New",
+                    "新"
+                  ],
+                  "title": [
+                    "Flight details can wait",
+                    "航班信息可以后补"
+                  ],
+                  "body": [
+                    "A batch can be sent without flight details; cargo often waits at the airport for its waybill. Waybill, airline, dates and notes can be edited later from the flight strip on the cargo page. *Do not hold a batch back for a missing waybill.*",
+                    "发货时可以先不填航班信息；货物常常在机场等运单。运单号、航空公司、日期和备注，之后可在货物页的航班栏里修改。 *不要因为缺运单号而压着一批货不发。*"
+                  ]
+                },
+                {
+                  "label": [
+                    "New",
+                    "新"
+                  ],
+                  "title": [
+                    "Nothing is priced here",
+                    "这里不定价"
+                  ],
+                  "body": [
+                    "The price is worked out in Dar, when the boxes are checked off the manifest with their confirmed weight and count. Nothing is billed before the cargo lands. *Customers who ask for a price before landing get an estimate only.*",
+                    "价格在达市确定：箱子按舱单核对入库，用确认后的重量和件数计价。货物落地之前不会出账。 *客户在货物落地前问价，只能给估价。*"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+
     // ---------------------------------------------------------------- 01
     {
       title: ["Welcome to the Guangzhou floor", "欢迎加入广州仓"],

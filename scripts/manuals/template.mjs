@@ -155,7 +155,7 @@ body{color:var(--paper-ink);font-family:var(--body);
 @page{size:A4 portrait;margin:0}
 
 .page{position:relative;width:210mm;height:296.6mm;overflow:hidden;
-  padding:17mm 16mm 13mm;background:var(--paper);display:flex;flex-direction:column;
+  padding:16mm 16mm 10mm;background:var(--paper);display:flex;flex-direction:column;
   page-break-after:always;break-after:page}
 .page:last-of-type{page-break-after:auto;break-after:auto}
 
@@ -185,31 +185,39 @@ th .alt-inline{color:var(--paper-muted)}
 .hair{height:1px;background:var(--paper-line)}
 
 .head{display:flex;flex-direction:column;gap:2.5mm;margin-bottom:6mm}
-.foot{margin-top:auto;padding-top:4mm;border-top:1px solid var(--paper-line);
-  display:flex;justify-content:space-between;align-items:baseline}
+.foot{margin-top:auto;padding-top:3.2mm;border-top:1px solid var(--paper-line);
+  display:flex;flex-direction:column;gap:1.4mm}
+.foot-row{display:flex;justify-content:space-between;align-items:baseline}
 .foot span{font-family:var(--narrow);font-size:7.5pt;letter-spacing:.14em;
   text-transform:uppercase;color:var(--paper-muted)}
+.foot .credit{font-family:var(--body);font-size:6.6pt;letter-spacing:.03em;text-transform:none;
+  color:var(--paper-muted);opacity:.9}
+.foot .credit b{color:var(--paper-ink);font-weight:600}
 
 /* --- cover --------------------------------------------------------------- */
 .cover{background:var(--ink);color:var(--fg);padding:0;justify-content:flex-end}
-.cover::before{content:"";position:absolute;inset:0;
-  background:radial-gradient(120% 80% at 78% 12%,rgba(24,42,72,.95) 0%,rgba(11,18,32,0) 62%)}
-.cover-art{position:absolute;top:0;right:0;width:150mm;height:150mm;opacity:.5}
-.cover-inner{position:relative;padding:0 18mm 20mm;display:flex;flex-direction:column;gap:6mm}
-.cover .brand{display:flex;align-items:center;gap:3mm;margin-bottom:auto;padding-top:18mm}
-.cover .brand-name{font-family:var(--display);font-weight:600;font-size:15pt;letter-spacing:-.01em}
-.cover .brand-name span{color:var(--signal)}
+.cover-scene{position:absolute;left:0;top:0;width:210mm;height:190mm;
+  background:url(assets/cover-scene.jpg) center top/210mm auto no-repeat;
+  -webkit-mask-image:linear-gradient(#000 52%,transparent);mask-image:linear-gradient(#000 52%,transparent)}
+.cover-shade{position:absolute;left:0;top:0;width:210mm;height:190mm;
+  background:linear-gradient(rgba(11,18,32,.62),rgba(11,18,32,0) 36%)}
+.cover-inner{position:relative;padding:0 18mm 15mm;display:flex;flex-direction:column;gap:5mm}
+.cover .brand{display:flex;flex-direction:column;gap:2.6mm;margin-bottom:auto;padding-top:15mm}
+.cover .brand-logo{height:21mm;width:auto;align-self:flex-start}
 .cover .brand-sub{font-family:var(--narrow);font-size:8pt;letter-spacing:.28em;
-  text-transform:uppercase;color:var(--muted)}
-.cover h1{font-size:42pt;color:#fff}
+  text-transform:uppercase;color:#c9d3e4}
+.cover h1{font-size:44pt;color:#fff}
 .cover .dept-alt{font-family:var(--display);font-size:24pt;color:var(--muted);margin-top:-2mm}
 .cover .kicker{font-family:var(--narrow);font-size:11pt;letter-spacing:.24em;
-  text-transform:uppercase;color:var(--signal)}
-.cover .meta{display:flex;gap:8mm;padding-top:5mm;border-top:1px solid rgba(255,255,255,.14)}
+  text-transform:uppercase;color:#ff3b47}
+.cover .meta{display:flex;gap:8mm;padding-top:5mm;border-top:1px solid rgba(255,255,255,.18)}
 .cover .meta div{display:flex;flex-direction:column;gap:1mm}
 .cover .meta .k{font-family:var(--narrow);font-size:7.5pt;letter-spacing:.16em;
   text-transform:uppercase;color:var(--dim)}
 .cover .meta .v{font-size:10pt;color:var(--fg)}
+.cover .by{display:flex;flex-direction:column;gap:.8mm;margin-top:1mm;font-size:8.6pt;color:#c9d3e4}
+.cover .by b{font-family:var(--display);font-size:11.5pt;color:#fff;font-weight:600}
+.cover .by .site{color:#9fd0ff}
 
 /* --- section divider ----------------------------------------------------- */
 .divider{background:var(--navy);color:#fff;justify-content:center;gap:4mm}
@@ -334,17 +342,12 @@ p{line-height:1.8}
 
 /* ------------------------------------------------------------------ pieces */
 
-const PLANE = `<svg class="cover-art" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <circle cx="230" cy="150" r="120" stroke="#26344f" stroke-width="1"/>
-  <circle cx="230" cy="150" r="88" stroke="#26344f" stroke-width="1"/>
-  <circle cx="230" cy="150" r="56" stroke="#26344f" stroke-width="1"/>
-  <ellipse cx="230" cy="150" rx="120" ry="44" stroke="#26344f" stroke-width="1"/>
-  <ellipse cx="230" cy="150" rx="120" ry="86" stroke="#26344f" stroke-width="1"/>
-  <path d="M110 250 C170 205, 250 150, 350 92" stroke="#d81e2a" stroke-width="2"
-        stroke-linecap="round" stroke-dasharray="5 7"/>
-  <circle cx="110" cy="250" r="4.5" fill="#d81e2a"/>
-  <path d="M336 84 l22 8 -18 14 -2 -10 -12 -4z" fill="#d81e2a"/>
-</svg>`;
+/** Who built it and how to reach them (as on the BlueWave guides); the Chinese guides say it in Chinese. */
+const CONTACT = {
+  en: { by: "Developed by", name: "Nino", site: "www.casynino.com", tz: "Tanzania +255 752 828 082", cn: "China +86 155 2761 0603" },
+  zh: { by: "开发者", name: "Nino", site: "www.casynino.com", tz: "坦桑尼亚 +255 752 828 082", cn: "中国 +86 155 2761 0603" },
+};
+const contact = (m) => CONTACT[m.lang === "zh" ? "zh" : "en"];
 
 function figure(fig, dir) {
   if (!fig) return "";
@@ -413,19 +416,20 @@ const callout = (c) =>
 
 /* ------------------------------------------------------------------- pages */
 
-const foot = (m, left, right) =>
-  `<div class="foot"><span>${esc(left ?? sides(m.department).main)}</span><span>${esc(right)}</span></div>`;
+const foot = (m, left, right) => {
+  const c = contact(m);
+  return `<div class="foot"><div class="foot-row"><span>${esc(left ?? sides(m.department).main)}</span><span>${esc(right)}</span></div><div class="credit">${esc(c.by)} <b>${esc(c.name)}</b> · ${esc(c.site)} · ${esc(c.tz)} · ${esc(c.cn)}</div></div>`;
+};
 
 function coverPage(m) {
   const dept = sides(m.department);
+  const c = contact(m);
   return `<section class="page cover">
-  ${PLANE}
+  <div class="cover-scene"></div><div class="cover-shade"></div>
   <div class="cover-inner">
     <div class="brand">
-      <div>
-        <div class="brand-name"><span>Target</span> Express</div>
-        <div class="brand-sub">${chrome("brandSub")}</div>
-      </div>
+      <img class="brand-logo" src="assets/logo-night.svg" alt="Target Express Air Cargo">
+      <div class="brand-sub">${chrome("brandSub")}</div>
     </div>
     <div class="kicker">${chrome("kicker")}</div>
     <h1>${esc(dept.main)}</h1>
@@ -436,6 +440,7 @@ function coverPage(m) {
       <div><span class="k">${inline(m.labels?.audience ?? "For")}</span><span class="v">${esc(sides(m.audience).main)}</span></div>
       <div><span class="k">${inline(m.labels?.issued ?? "Issued")}</span><span class="v">${esc(sides(m.issued).main)}</span></div>
     </div>
+    <div class="by"><span>${esc(c.by)} <b>${esc(c.name)}</b></span><span class="site">${esc(c.site)}</span><span>${esc(c.tz)} · ${esc(c.cn)}</span></div>
   </div>
 </section>`;
 }

@@ -81,6 +81,12 @@ One place: `COMPANY` in `lib/constants.ts` (`promiseSw`, `promiseEn`, `promiseDa
 
 The line at the foot of the sign-in page ("Air Cargo System by Nino") opens **https://www.casynino.com** in a new tab with `rel="noopener noreferrer"`; the address is written once, in `lib/portfolio.mjs`. The old `/nino` portfolio page in this project is gone (30 Nov 2026): `next.config.mjs` redirects `/nino` and everything under it to casynino.com permanently. Keep the credit's words and look as they are, and do not add the page back.
 
+## Staff guides and the launch reel (owner, 2 Dec 2026)
+
+- **The five department guides** (`docs/manuals/*-manual.pdf`) are built from `scripts/manuals/` (`capture.mjs` photographs the screens, `build.mjs` prints the PDFs, `check-pages.mjs` looks at what was printed). The cover carries the hero scene and the logo, and every page's foot says "Developed by Nino" with casynino.com and his two numbers (Tanzania, China), the way the BlueWave guides do. Each guide opens with a "What is new in this edition" chapter: when the system changes in a way a desk will notice, add a line there and move the edition on. The Swahili says "warehouse", never "ghala".
+- **Photograph on a COPY of the local database, never the real one:** `createdb -T targetexpress targetexpress_reel`, then `video-reel/tools/scrub.sql` swaps the test names (E2E …) for fictional ones, and the "targetexpress-reel" setting in `.claude/launch.json` runs the app on it (port 3192).
+- **The reel** (`video-reel/`, kept out of git: footage, music and renders are large): `tools/capture-reel.mjs` films, `tools/gen-reel.mjs` writes the scenes (every department on a computer, an iPad and a phone, one "Developed by Nino" at the end), `tools/finish-reel.sh` makes the cover and the copies. **Every video's first frame is its cover** (the scene, the mark and the words already on screen), the cover is also embedded in the file and kept as its own picture. The days it states are read from `COMPANY.promiseDays`.
+
 ## Language
 
 Every user-facing string goes through i18n: `t(locale, "English")` on the server, `useT()` in client components. English is the key; Chinese is the translation. Run `node scripts/check-i18n.mjs` — it must report zero missing. The China warehouse uses the app in Chinese, so test with `china@` to see what they see.
