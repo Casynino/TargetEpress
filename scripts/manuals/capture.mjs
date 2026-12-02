@@ -125,6 +125,10 @@ export const DEPARTMENTS = {
   },
 };
 
+// The English editions of the two guides whose main edition is Chinese: the same screens, photographed in English.
+DEPARTMENTS["china-warehouse-en"] = { ...DEPARTMENTS["china-warehouse"], locale: "en" };
+DEPARTMENTS["admin-en"] = { ...DEPARTMENTS.admin, locale: "en" };
+
 /** The login screen itself, shot signed-out. Every manual opens with it. */
 const PUBLIC_SHOTS = [["login", "/login"]];
 

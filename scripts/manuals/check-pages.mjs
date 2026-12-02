@@ -23,7 +23,7 @@ mkdirSync(OUT, { recursive: true });
 const require = createRequire(join(ROOT, "package.json"));
 const puppeteer = require("puppeteer-core");
 
-const all = ["china-warehouse", "dar-warehouse", "finance", "support", "admin"];
+const all = ["china-warehouse", "china-warehouse-en", "dar-warehouse", "finance", "support", "admin", "admin-en"];
 const want = process.argv.slice(2).filter((a) => !a.startsWith("--"));
 const targets = want.length ? want : all;
 

@@ -32,6 +32,7 @@ const rich = (s) => esc(s).replace(/\*([^*]+)\*/g, "<b>$1</b>");
  *
  *   "bi"  english first, the second language beneath it
  *   "zh"  chinese only — the english is not printed at all
+ *   "en"  english only — the Chinese edition's English, as its own guide
  *
  * Set once per render. A single-language manual is not a bilingual one with
  * half hidden: the second language stops being a support line under the
@@ -55,6 +56,8 @@ function sides(p) {
   // than printing the untranslated English — nothing renders and nothing
   // reports it.
   if (MODE === "bi") return { main: en, sub: alt || null, missing: !alt };
+  // English only: the English is the text, and nothing is "missing" for want of a translation.
+  if (MODE === "en") return { main: en, sub: null, missing: false };
   return { main: alt || en, sub: null, missing: !alt };
 }
 
@@ -367,7 +370,8 @@ function figure(fig, dir) {
   ${
     fig.caption
       ? (() => {
-          const { main, sub } = sides(fig.caption);
+          // the English edition is photographed in English: a caption that says the picture reads in Chinese has its own English line
+          const { main, sub } = sides(MODE === "en" && fig.captionEn ? [fig.captionEn, null] : fig.caption);
           return `<p class="figcap">${rich(main)}${sub ? `<br>${rich(sub)}` : ""}</p>`;
         })()
       : ""
@@ -567,7 +571,7 @@ function prosePage(m, dir, p, pageNo) {
 /* ------------------------------------------------------------------ render */
 
 export function renderManual(m, shotsDir) {
-  MODE = m.lang === "zh" ? "zh" : "bi";
+  MODE = m.lang === "zh" ? "zh" : m.lang === "en" ? "en" : "bi";
   CALLOUT_LABELS = m.callouts ?? {};
   const pages = [coverPage(m)];
   let n = 2;

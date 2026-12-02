@@ -22,7 +22,22 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..", "..");
 const OUT = join(ROOT, "docs", "manuals");
 
-const DEPARTMENTS = ["china-warehouse", "dar-warehouse", "finance", "support", "admin"];
+/**
+ * What each guide is called as a file: the company, the desk, the language it is written in. These are the
+ * names the guides are sent under, so they say what they are (owner, 2 Dec 2026: "name them full").
+ */
+const FILE_NAMES = {
+  admin: "TargetExpress-Guide-Admin-Chinese",
+  "admin-en": "TargetExpress-Guide-Admin-English",
+  "china-warehouse": "TargetExpress-Guide-China-Warehouse-Chinese",
+  "china-warehouse-en": "TargetExpress-Guide-China-Warehouse-English",
+  "dar-warehouse": "TargetExpress-Guide-Dar-Warehouse-English-Swahili",
+  finance: "TargetExpress-Guide-Finance-English-Swahili",
+  support: "TargetExpress-Guide-Customer-Care-English-Swahili",
+};
+
+// "-en" is the English edition of a guide whose main edition is Chinese: same content, English only.
+const DEPARTMENTS = ["china-warehouse", "china-warehouse-en", "dar-warehouse", "finance", "support", "admin", "admin-en"];
 
 const CHROME =
   process.env.CHROME_PATH ??
@@ -101,9 +116,11 @@ await mkdir(OUT, { recursive: true });
 await rm(PROFILE, { recursive: true, force: true });
 
 for (const slug of targets) {
-  const { default: manual } = await import(`./content/${slug}.mjs`);
+  const english = slug.endsWith("-en");
+  const { default: loaded } = await import(`./content/${slug.replace(/-en$/, "")}.mjs`);
+  const manual = english ? { ...loaded, lang: "en", languages: "English", contentsAlt: undefined } : loaded;
   const htmlPath = join(OUT, `${slug}.html`);
-  const pdfPath = join(OUT, `${slug}-manual.pdf`);
+  const pdfPath = join(OUT, `${FILE_NAMES[slug]}.pdf`);
 
   await writeFile(htmlPath, renderManual(manual, `shots/${slug}`), "utf8");
   await printToPdf(htmlPath, pdfPath);

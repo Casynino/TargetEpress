@@ -397,6 +397,7 @@ export default {
               { n: 5, x: 10, y: 30 },
             ],
             caption: ["The Guangzhou home screen, reading in Chinese.", "广州岗位的首页，中文显示。"],
+            captionEn: "The Guangzhou home screen. The Guangzhou desk's own screens open in Chinese; this picture is the same screen switched to English.",
           },
           keys: [
             {

@@ -1,0 +1,1165 @@
+<meta charset="utf-8">
+<html lang="en">
+<title>China Warehouse — Staff Training Manual</title>
+<style>
+/* macOS registers PingFang as ".PingFang SC" — dot-prefixed families are hidden
+   from font matching, so naming it in a stack silently resolves to nothing and
+   Chinese renders blank. Headless Chrome also does no per-codepoint fallback
+   down the stack here: a CJK face listed second is never reached. Both problems
+   go away by binding the CJK ranges to a real face and putting it first. */
+@font-face{font-family:"TXCJK";font-style:normal;font-weight:400;
+  src:local("STHeiti Light"),local("STHeitiSC-Light"),local("Heiti SC");
+  unicode-range:U+2E80-2EFF,U+3000-303F,U+3400-4DBF,U+4E00-9FFF,U+F900-FAFF,U+FF00-FFEF;}
+@font-face{font-family:"TXCJK";font-style:normal;font-weight:500 900;
+  src:local("STHeiti Medium"),local("STHeitiSC-Medium"),local("Heiti SC");
+  unicode-range:U+2E80-2EFF,U+3000-303F,U+3400-4DBF,U+4E00-9FFF,U+F900-FAFF,U+FF00-FFEF;}
+:root{
+  --ink:#0b1220; --ink-2:#0f1729; --panel:#131e35; --navy:#182a48; --line:#26344f;
+  --signal:#d81e2a; --paid:#22a86a; --owed:#e09612; --info:#3b82f6; --draft:#7c8ba5;
+  --fg:#eef2f8; --muted:#93a0b6; --dim:#5d6c85;
+  --paper:#ffffff; --paper-ink:#101828; --paper-muted:#5a6478; --paper-line:#e3e8ef;
+  --display:"TXCJK","Avenir Next","Helvetica Neue",sans-serif;
+  --narrow:"TXCJK","Avenir Next Condensed","Avenir Next",sans-serif;
+  --body:"TXCJK","Helvetica Neue",Helvetica,sans-serif;
+  --mono:"TXCJK","Menlo",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--paper)}
+body{color:var(--paper-ink);font-family:var(--body);
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-font-smoothing:antialiased}
+
+@page{size:A4 portrait;margin:0}
+
+.page{position:relative;width:210mm;height:296.6mm;overflow:hidden;
+  padding:16mm 16mm 10mm;background:var(--paper);display:flex;flex-direction:column;
+  page-break-after:always;break-after:page}
+.page:last-of-type{page-break-after:auto;break-after:auto}
+
+/* --- type ---------------------------------------------------------------- */
+h1,h2,h3{font-family:var(--display);font-weight:600;margin:0;letter-spacing:-.02em}
+h1{font-size:34pt;line-height:1.04}
+h2{font-size:19pt;line-height:1.15}
+h3{font-size:12.5pt}
+p{margin:0;font-size:10pt;line-height:1.55}
+b{font-weight:600}
+
+.bi{display:flex;flex-direction:column;gap:1.2mm}
+.bi .en{color:var(--paper-ink)}
+.bi .alt{color:var(--paper-muted);font-size:9.5pt;line-height:1.5}
+.bi .alt.missing{color:var(--signal);font-style:italic}
+.alt-inline{color:var(--paper-muted);font-weight:400}
+.alt-inline.missing{color:var(--signal);font-style:italic}
+th .alt-inline{color:var(--paper-muted)}
+.bihead .en{display:block}
+.bihead .alt{display:block;font-size:.62em;font-weight:500;color:var(--paper-muted);margin-top:1mm}
+
+.eyebrow{font-family:var(--narrow);font-size:8.5pt;font-weight:600;text-transform:uppercase;
+  letter-spacing:.2em;color:var(--signal)}
+.label{font-family:var(--narrow);font-size:7.5pt;font-weight:600;text-transform:uppercase;
+  letter-spacing:.15em;color:var(--paper-muted)}
+.rule{height:3pt;width:22mm;background:var(--signal);border-radius:2pt}
+.hair{height:1px;background:var(--paper-line)}
+
+.head{display:flex;flex-direction:column;gap:2.5mm;margin-bottom:6mm}
+.foot{margin-top:auto;padding-top:3.2mm;border-top:1px solid var(--paper-line);
+  display:flex;flex-direction:column;gap:1.4mm}
+.foot-row{display:flex;justify-content:space-between;align-items:baseline}
+.foot span{font-family:var(--narrow);font-size:7.5pt;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--paper-muted)}
+.foot .credit{font-family:var(--body);font-size:6.6pt;letter-spacing:.03em;text-transform:none;
+  color:var(--paper-muted);opacity:.9}
+.foot .credit b{color:var(--paper-ink);font-weight:600}
+
+/* --- cover --------------------------------------------------------------- */
+.cover{background:var(--ink);color:var(--fg);padding:0;justify-content:flex-end}
+.cover-scene{position:absolute;left:0;top:0;width:210mm;height:190mm;
+  background:url(assets/cover-scene.jpg) center top/210mm auto no-repeat;
+  -webkit-mask-image:linear-gradient(#000 52%,transparent);mask-image:linear-gradient(#000 52%,transparent)}
+.cover-shade{position:absolute;left:0;top:0;width:210mm;height:190mm;
+  background:linear-gradient(rgba(11,18,32,.62),rgba(11,18,32,0) 36%)}
+.cover-inner{position:relative;padding:0 18mm 15mm;display:flex;flex-direction:column;gap:5mm}
+.cover .brand{display:flex;flex-direction:column;gap:2.6mm;margin-bottom:auto;padding-top:15mm}
+.cover .brand-logo{height:21mm;width:auto;align-self:flex-start}
+.cover .brand-sub{font-family:var(--narrow);font-size:8pt;letter-spacing:.28em;
+  text-transform:uppercase;color:#c9d3e4}
+.cover h1{font-size:44pt;color:#fff}
+.cover .dept-alt{font-family:var(--display);font-size:24pt;color:var(--muted);margin-top:-2mm}
+.cover .kicker{font-family:var(--narrow);font-size:11pt;letter-spacing:.24em;
+  text-transform:uppercase;color:#ff3b47}
+.cover .meta{display:flex;gap:8mm;padding-top:5mm;border-top:1px solid rgba(255,255,255,.18)}
+.cover .meta div{display:flex;flex-direction:column;gap:1mm}
+.cover .meta .k{font-family:var(--narrow);font-size:7.5pt;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--dim)}
+.cover .meta .v{font-size:10pt;color:var(--fg)}
+.cover .by{display:flex;flex-direction:column;gap:.8mm;margin-top:1mm;font-size:8.6pt;color:#c9d3e4}
+.cover .by b{font-family:var(--display);font-size:11.5pt;color:#fff;font-weight:600}
+.cover .by .site{color:#9fd0ff}
+
+/* --- section divider ----------------------------------------------------- */
+.divider{background:var(--navy);color:#fff;justify-content:center;gap:4mm}
+.divider .num{font-family:var(--display);font-weight:600;font-size:64pt;line-height:1;
+  color:rgba(255,255,255,.18)}
+.divider h1{color:#fff;font-size:30pt}
+.divider .alt{font-size:18pt;color:rgba(255,255,255,.7);font-family:var(--display)}
+.divider p{color:rgba(255,255,255,.75);max-width:120mm;margin-top:2mm}
+
+/* --- figures: the screenshot with numbered callouts ---------------------- */
+.figure{position:relative;border:1px solid var(--paper-line);border-radius:2.5mm;
+  overflow:hidden;background:#0b1220;margin:2mm 0}
+.figure img{display:block;width:100%;height:auto}
+.figure.crop{max-height:118mm}
+.figure.crop img{object-fit:cover;object-position:top}
+.pin{position:absolute;width:6.5mm;height:6.5mm;border-radius:50%;background:var(--signal);
+  color:#fff;font-family:var(--display);font-weight:600;font-size:9.5pt;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 0 2pt rgba(255,255,255,.9),0 1mm 2mm rgba(0,0,0,.35);
+  transform:translate(-50%,-50%)}
+.ring{position:absolute;border:2.2pt solid var(--signal);border-radius:2mm;
+  box-shadow:0 0 0 2pt rgba(216,30,42,.18)}
+.figcap{font-size:8.5pt;color:var(--paper-muted);margin-top:1.5mm;font-style:italic}
+
+/* the numbered key under a figure */
+.keys{display:flex;flex-direction:column;gap:2mm;margin-top:3mm}
+.key{display:grid;grid-template-columns:6.5mm 1fr;gap:3mm;align-items:start}
+.key .n{width:6.5mm;height:6.5mm;border-radius:50%;background:var(--signal);color:#fff;
+  font-family:var(--display);font-weight:600;font-size:9pt;display:flex;
+  align-items:center;justify-content:center}
+.key .body .t{font-weight:600;font-size:10pt}
+.key .body .t .alt{font-weight:500;color:var(--paper-muted)}
+.key .body p{font-size:9.5pt}
+
+/* --- callouts ------------------------------------------------------------ */
+.callout{display:grid;grid-template-columns:7mm 1fr;gap:3.5mm;padding:4mm;border-radius:2.5mm;
+  background:#f7f9fc;border:1px solid var(--paper-line);border-left:2.5pt solid var(--info)}
+.callout.warn{border-left-color:var(--owed);background:#fffaf0}
+.callout.stop{border-left-color:var(--signal);background:#fff5f5}
+.callout.tip{border-left-color:var(--paid);background:#f2fbf6}
+.callout .ico{font-family:var(--display);font-weight:600;font-size:13pt;color:var(--info);text-align:center}
+.callout.warn .ico{color:var(--owed)} .callout.stop .ico{color:var(--signal)} .callout.tip .ico{color:var(--paid)}
+.callout .k{font-family:var(--narrow);font-size:7.5pt;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--paper-muted);margin-bottom:1mm}
+
+/* --- cards & tables ------------------------------------------------------ */
+.cards{display:grid;gap:4mm}
+.cards.two{grid-template-columns:1fr 1fr}
+.cards.three{grid-template-columns:repeat(3,1fr)}
+.card{padding:4.5mm;border-radius:2.5mm;background:#f7f9fc;border:1px solid var(--paper-line);
+  display:flex;flex-direction:column;gap:2mm}
+.card .label{color:var(--signal)}
+
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:2.8mm 3mm;border-bottom:1px solid var(--paper-line);
+  vertical-align:top;font-size:9.5pt}
+th{font-family:var(--narrow);font-size:7.5pt;text-transform:uppercase;letter-spacing:.14em;
+  color:var(--paper-muted);background:#f7f9fc}
+td.k{font-weight:600;width:46mm}
+td .alt{display:block;color:var(--paper-muted);font-size:9pt}
+tr:last-child td{border-bottom:0}
+
+/* --- the workflow spine -------------------------------------------------- */
+.flow{display:flex;flex-direction:column;gap:0;flex:1;justify-content:center}
+.flow-step{display:grid;grid-template-columns:9mm 1fr;gap:0 4mm}
+.flow-rail{position:relative;display:flex;justify-content:center}
+.flow-rail::before{content:"";position:absolute;top:0;bottom:0;width:2pt;background:var(--seg,var(--paper-line))}
+.flow-step:last-child .flow-rail::before{bottom:auto;height:4.5mm}
+.flow-dot{position:relative;z-index:1;width:9mm;height:9mm;border-radius:50%;
+  background:#fff;border:2pt solid var(--seg,var(--paper-line));display:flex;
+  align-items:center;justify-content:center;font-family:var(--display);font-weight:600;font-size:9.5pt}
+.flow-body{padding:0 0 5mm 0}
+.flow-body .who{font-family:var(--narrow);font-size:7.5pt;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--paper-muted)}
+.flow-body .what{font-weight:600;font-size:10.5pt;margin-top:.6mm}
+.flow-body .what .alt{font-weight:500;color:var(--paper-muted)}
+.flow-body p{font-size:9pt;color:var(--paper-muted);margin-top:.8mm}
+
+/* --- worked example ------------------------------------------------------ */
+.example-hd{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin-bottom:4mm}
+.example-hd div{padding:3mm;border-radius:2mm;background:var(--ink);color:var(--fg)}
+.example-hd .k{font-family:var(--narrow);font-size:7pt;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted)}
+.example-hd .v{font-family:var(--mono);font-size:10.5pt;margin-top:1mm}
+
+.contents{display:flex;flex-direction:column;gap:0}
+.toc-row{display:grid;grid-template-columns:9mm 1fr auto;gap:3mm;padding:2.6mm 0;
+  border-bottom:1px solid var(--paper-line);align-items:baseline}
+.toc-row .n{font-family:var(--display);font-weight:600;color:var(--signal)}
+.toc-row .t{font-weight:600;font-size:10.5pt}
+.toc-row .t .alt{font-weight:500;color:var(--paper-muted)}
+.toc-row .pg{font-family:var(--mono);font-size:9pt;color:var(--paper-muted)}
+</style>
+<section class="page cover">
+  <div class="cover-scene"></div><div class="cover-shade"></div>
+  <div class="cover-inner">
+    <div class="brand">
+      <img class="brand-logo" src="assets/logo-night.svg" alt="Target Express Air Cargo">
+      <div class="brand-sub">Air Cargo · China to Tanzania</div>
+    </div>
+    <div class="kicker">Staff Training Manual</div>
+    <h1>China Warehouse</h1>
+    
+    <div class="meta">
+      <div><span class="k">Version</span><span class="v">2.0</span></div>
+      <div><span class="k">Languages</span><span class="v">English</span></div>
+      <div><span class="k">For</span><span class="v">Guangzhou floor staff</span></div>
+      <div><span class="k">Issued</span><span class="v">December 2026</span></div>
+    </div>
+    <div class="by"><span>Developed by <b>Nino</b></span><span class="site">www.casynino.com</span><span>Tanzania +255 752 828 082 · China +86 155 2761 0603</span></div>
+  </div>
+</section>
+<section class="page">
+  <div class="head"><div class="rule"></div>
+    <h2 class="bihead">
+    <span class="en">Contents</span>
+    
+  </h2>
+  </div>
+  <div class="contents">
+    <div class="toc-row">
+      <span class="n">01</span>
+      <span class="t">What is new in this edition</span>
+      <span class="pg">03</span>
+    </div><div class="toc-row">
+      <span class="n">02</span>
+      <span class="t">Welcome to the Guangzhou floor</span>
+      <span class="pg">06</span>
+    </div><div class="toc-row">
+      <span class="n">03</span>
+      <span class="t">Signing in</span>
+      <span class="pg">09</span>
+    </div><div class="toc-row">
+      <span class="n">04</span>
+      <span class="t">Your home screen</span>
+      <span class="pg">12</span>
+    </div><div class="toc-row">
+      <span class="n">05</span>
+      <span class="t">The sidebar, menu by menu</span>
+      <span class="pg">14</span>
+    </div><div class="toc-row">
+      <span class="n">06</span>
+      <span class="t">Every screen in detail</span>
+      <span class="pg">16</span>
+    </div><div class="toc-row">
+      <span class="n">07</span>
+      <span class="t">The complete journey</span>
+      <span class="pg">24</span>
+    </div><div class="toc-row">
+      <span class="n">08</span>
+      <span class="t">A worked example</span>
+      <span class="pg">26</span>
+    </div><div class="toc-row">
+      <span class="n">09</span>
+      <span class="t">When things go wrong</span>
+      <span class="pg">28</span>
+    </div><div class="toc-row">
+      <span class="n">10</span>
+      <span class="t">Working well</span>
+      <span class="pg">30</span>
+    </div><div class="toc-row">
+      <span class="n">11</span>
+      <span class="t">Questions people ask</span>
+      <span class="pg">32</span>
+    </div><div class="toc-row">
+      <span class="n">12</span>
+      <span class="t">Summary</span>
+      <span class="pg">34</span>
+    </div>
+  </div>
+  <div class="foot"><div class="foot-row"><span>China Warehouse</span><span>Contents</span></div><div class="credit">Developed by <b>Nino</b> · www.casynino.com · Tanzania +255 752 828 082 · China +86 155 2761 0603</div></div>
+</section>
+<section class="page divider">
+  <div class="num">01</div>
+  <h1>What is new in this edition</h1>
+  
+  <p>December 2026. What has changed in the system since the August edition, and what it means for your desk.</p>
+  
+</section>
+<section class="page">
+  <div class="head">
+    <div class="eyebrow">Edition 2</div>
+    <h2 class="bihead">
+    <span class="en">What changed, part 1</span>
+    
+  </h2>
+  </div>
+  <div class="cards two"><div class="card">
+          <span class="label">New</span>
+          <h3>A new home screen</h3>
+          
+          <div class="bi ">
+    <p class="en">Your home screen opens on a banner with your desk's name, then quick links, 'Needs your attention' and today's numbers. On a phone it is just the list, with no extra buttons. <b>Start every day there. The system writes your to-do list; when it is empty, the desk is clear.</b></p>
+  </div>
+        </div><div class="card">
+          <span class="label">New</span>
+          <h3>Shillings first</h3>
+          
+          <div class="bi ">
+    <p class="en">Money is shown in shillings (TSh) first, with the dollar figure beside it. Prices are still set in dollars and every total is added up in shillings, so TSh 20,000 reads exactly 20,000. <b>Read the TSh figure. The dollar figure is the one printed on the bill.</b></p>
+  </div>
+        </div><div class="card">
+          <span class="label">New</span>
+          <h3>Use it as a phone app</h3>
+          
+          <div class="bi ">
+    <p class="en">The system can be added to a phone's home screen and opens full screen, like an app. On the sign-in page press Sign in, then 'Get the full-screen app' for the steps for your phone. <b>Same email and password as on a computer. Nothing to install from a store.</b></p>
+  </div>
+        </div></div>
+  <div class="foot"><div class="foot-row"><span>What changed, part 1</span><span>04</span></div><div class="credit">Developed by <b>Nino</b> · www.casynino.com · Tanzania +255 752 828 082 · China +86 155 2761 0603</div></div>
+</section>
+<section class="page">
+  <div class="head">
+    <div class="eyebrow">Edition 2</div>
+    <h2 class="bihead">
+    <span class="en">What changed, part 2</span>
+    
+  </h2>
+  </div>
+  <div class="cards two"><div class="card">
+          <span class="label">New</span>
+          <h3>Whose record is it?</h3>
+          
+          <div class="bi ">
+    <p class="en">Cargo that has not yet landed in Dar (ready to depart, in transit) is Guangzhou's record: you can correct or cancel it. Once it lands, the record belongs to Dar es Salaam and the change is one-way. <b>Fix mistakes before the flight lands. After that, ask Dar or the Manager.</b></p>
+  </div>
+        </div><div class="card">
+          <span class="label">New</span>
+          <h3>Flight details can wait</h3>
+          
+          <div class="bi ">
+    <p class="en">A batch can be sent without flight details; cargo often waits at the airport for its waybill. Waybill, airline, dates and notes can be edited later from the flight strip on the cargo page. <b>Do not hold a batch back for a missing waybill.</b></p>
+  </div>
+        </div><div class="card">
+          <span class="label">New</span>
+          <h3>Nothing is priced here</h3>
+          
+          <div class="bi ">
+    <p class="en">The price is worked out in Dar, when the boxes are checked off the manifest with their confirmed weight and count. Nothing is billed before the cargo lands. <b>Customers who ask for a price before landing get an estimate only.</b></p>
+  </div>
+        </div></div>
+  <div class="foot"><div class="foot-row"><span>What changed, part 2</span><span>05</span></div><div class="credit">Developed by <b>Nino</b> · www.casynino.com · Tanzania +255 752 828 082 · China +86 155 2761 0603</div></div>
+</section>
+<section class="page divider">
+  <div class="num">02</div>
+  <h1>Welcome to the Guangzhou floor</h1>
+  
+  <p>Every record in this system starts on your bench. What you type is what four other departments work from.</p>
+  
+</section>
+<section class="page">
+  <div class="head">
+    <div class="eyebrow">Mission</div>
+    <h2 class="bihead">
+    <span class="en">What this desk is for</span>
+    
+  </h2>
+  </div>
+  <div class="bi ">
+    <p class="en">You take cargo in from suppliers, weigh it, photograph it, register it, print the code that travels on every box, and put it on a flight. That is the whole job, and it is the most important one in the company — because <b>nobody downstream can correct what you get wrong</b>. Dar checks against your record. Finance bills from your weight. The customer tracks what you typed.</p>
+  </div>
+<div class="cards two"><div class="card">
+          <span class="label">You create</span>
+          <h3>The record everyone works from</h3>
+          
+          <div class="bi ">
+    <p class="en">Registering mints the tracking number, one QR label per box, the first line of history, and the loading table it belongs on.</p>
+  </div>
+        </div><div class="card">
+          <span class="label">You never see</span>
+          <h3>What any of it costs</h3>
+          
+          <div class="bi ">
+    <p class="en">No price, no invoice, no balance — never sent to your screen at all. A rate box on the registration form would put pricing in the hands of whoever is holding the scale.</p>
+  </div>
+        </div></div>
+<table><tr><th>Your day</th><th>What it means</th></tr>
+        <tr><td class="k">Read the floor</td><td class="">Open Home and work the attention panel from the top.</td></tr><tr><td class="k">Ring back requests</td><td class="">Website bookings are not cargo until boxes are on your counter.</td></tr><tr><td class="k">Register cargo</td><td class="">Weigh, photograph, type, save. The screen you use most.</td></tr><tr><td class="k">Print and stick</td><td class="">One code per physical box, attached before it leaves the bench.</td></tr><tr><td class="k">Seal and dispatch</td><td class="">Waybill, airline, date. This cannot be undone.</td></tr></table>
+  <div class="foot"><div class="foot-row"><span>What this desk is for</span><span>07</span></div><div class="credit">Developed by <b>Nino</b> · www.casynino.com · Tanzania +255 752 828 082 · China +86 155 2761 0603</div></div>
+</section>
+<section class="page">
+  <div class="head">
+    <div class="eyebrow">Authority</div>
+    <h2 class="bihead">
+    <span class="en">What you may and may not do</span>
+    
+  </h2>
+  </div>
+  <div class="cards two"><div class="card">
+          <span class="label">You may</span>
+          <h3>Create and correct</h3>
+          
+          <div class="bi ">
+    <p class="en">Register cargo · print QR labels · correct your own entry while it is still in China · delete a duplicate with a written reason · open, load, seal and dispatch a loading table · edit the customer book · switch the interface language whenever you like.</p>
+  </div>
+        </div><div class="card">
+          <span class="label">You may not</span>
+          <h3>Money, scanning, releasing</h3>
+          
+          <div class="bi ">
+    <p class="en">See any price · scan a box (that is Dar's) · receive an arriving flight · release cargo to a customer · raise a claim · edit or delete cargo that has already left China.</p>
+  </div>
+        </div></div>
+<div class="callout stop">
+    <div class="ico">!</div>
+    <div>
+      <div class="k">The one that catches everyone</div>
+      <div class="bi ">
+    <p class="en">Once a loading table is sealed and dispatched, you can no longer edit or delete any cargo on it. The screen tells you: <b>“This cargo has already left China. Ask management to correct it.”</b> Check your numbers while the boxes are still in front of you.</p>
+  </div>
+    </div>
+  </div>
+  <div class="foot"><div class="foot-row"><span>What you may and may not do</span><span>08</span></div><div class="credit">Developed by <b>Nino</b> · www.casynino.com · Tanzania +255 752 828 082 · China +86 155 2761 0603</div></div>
+</section>
+<section class="page divider">
+  <div class="num">03</div>
+  <h1>Signing in</h1>
+  
+  <p>One address, one account, and the language switch that makes the whole system Chinese.</p>
+  
+</section>
+<section class="page">
+  <div class="head">
+    <div class="eyebrow">Step 1</div>
+    <h2 class="bihead">
+    <span class="en">The login screen</span>
+    
+  </h2>
+    <p class="label" style="font-family:var(--mono);text-transform:none;letter-spacing:0">target-epress.vercel.app</p>
+  </div>
+  <div class="bi ">
+    <p class="en">Open the address in any browser — phone or computer. Type the email your manager gave you and your password, then press Sign in. If the password is refused twice, ask your manager to reset it rather than guessing; repeated failures are recorded. This page is in English because nobody has signed in yet, so the system does not know whose language to use. Once you sign in it switches to Chinese by itself.</p>
+  </div>
+  <div class="figure crop">
+    <img src="shots/china-warehouse-en/login.png" alt="">
+    <div class="pin" style="left:78%;top:48%">1</div><div class="pin" style="left:78%;top:58%">2</div><div class="pin" style="left:78%;top:65%">3</div>
+  </div>
+  <p class="figcap">The sign-in screen, before there is a session.</p>
+  <div class="keys"><div class="key">
+      <div class="n">1</div>
+      <div class="body">
+        <div class="t">Email</div>
+        <div class="bi ">
+    <p class="en">Your work email, e.g. china@targetexpress.co.tz. Not a personal address.</p>
+  </div>
+      </div>
+    </div><div class="key">
+      <div class="n">2</div>
+      <div class="body">
+        <div class="t">Password</div>
+        <div class="bi ">
+    <p class="en">Set by management. Change it from your Profile once you are in.</p>
+  </div>
+      </div>
+    </div><div class="key">
+      <div class="n">3</div>
+      <div class="body">
+        <div class="t">Sign in</div>
+        <div class="bi ">
+    <p class="en">Takes you straight to your own department's home. There is no department to choose — the system knows who you are.</p>
+  </div>
+      </div>
+    </div></div>
+  <div class="callout tip">
+    <div class="ico">★</div>
+    <div>
+      <div class="k">Tip</div>
+      <div class="bi ">
+    <p class="en">Never share an account. Every registration, every label printed and every dispatch carries the name of whoever was signed in.</p>
+  </div>
+    </div>
+  </div>
+  <div class="foot"><div class="foot-row"><span>The login screen</span><span>10</span></div><div class="credit">Developed by <b>Nino</b> · www.casynino.com · Tanzania +255 752 828 082 · China +86 155 2761 0603</div></div>
+</section>
+<section class="page">
+  <div class="head">
+    <div class="eyebrow">Step 2</div>
+    <h2 class="bihead">
+    <span class="en">Switching to Chinese</span>
+    
+  </h2>
+    <p class="label" style="font-family:var(--mono);text-transform:none;letter-spacing:0">Sidebar → English / 中文</p>
+  </div>
+  <div class="bi ">
+    <p class="en">Your account opens in Chinese already. The switch sits at the bottom of the sidebar, above Sign out. Press <b>中文</b> and every screen, button, message and date becomes Chinese; press <b>English</b> and it all goes back. Your choice is stored against you, not the computer — so the bench machine in the morning and your phone in the afternoon both remember it.</p>
+  </div>
+  <div class="figure crop">
+    <img src="shots/china-warehouse-en/home-hero.png" alt="">
+    <div class="ring" style="left:1.5%;top:84%;width:18%;height:9%"></div><div class="pin" style="left:10%;top:89%">1</div>
+  </div>
+  <p class="figcap">The language switch, bottom of the sidebar.</p>
+  <div class="keys"><div class="key">
+      <div class="n">1</div>
+      <div class="body">
+        <div class="t">English / 中文</div>
+        <div class="bi ">
+    <p class="en">Each label is written in its own language on purpose, so you can find the one you want even when the screen is in a language you cannot read.</p>
+  </div>
+      </div>
+    </div></div>
+  <div class="callout warn">
+    <div class="ico">!</div>
+    <div>
+      <div class="k">Careful</div>
+      <div class="bi ">
+    <p class="en">What you <b>type</b> is not translated by this switch. If you write a cargo description in Chinese, the system keeps your Chinese exactly as written and shows Dar an English rendering beside it. Neither desk is ever handed the other's language.</p>
+  </div>
+    </div>
+  </div>
+  <div class="foot"><div class="foot-row"><span>Switching to Chinese</span><span>11</span></div><div class="credit">Developed by <b>Nino</b> · www.casynino.com · Tanzania +255 752 828 082 · China +86 155 2761 0603</div></div>
+</section>
+<section class="page divider">
+  <div class="num">04</div>
+  <h1>Your home screen</h1>
+  
+  <p>The system writes your morning to-do list. Read it from the top.</p>
+  
+</section>
+<section class="page">
+  <div class="head">
+    <div class="eyebrow">Dashboard</div>
+    <h2 class="bihead">
+    <span class="en">Home, section by section</span>
+    
+  </h2>
+    <p class="label" style="font-family:var(--mono);text-transform:none;letter-spacing:0">/app/dashboard · 首页</p>
+  </div>
+  <div class="bi ">
+    <p class="en">This is the first screen every morning and the one you return to between jobs. Nothing here is decoration — every number is something you can act on.</p>
+  </div>
+  <div class="figure crop">
+    <img src="shots/china-warehouse-en/home-hero.png" alt="">
+    <div class="pin" style="left:55%;top:14%">1</div><div class="pin" style="left:55%;top:26%">2</div><div class="pin" style="left:30%;top:47%">3</div><div class="pin" style="left:62%;top:63%">4</div><div class="pin" style="left:10%;top:30%">5</div>
+  </div>
+  <p class="figcap">The Guangzhou home screen. The Guangzhou desk's own screens open in Chinese; this picture is the same screen switched to English.</p>
+  <div class="keys"><div class="key">
+      <div class="n">1</div>
+      <div class="body">
+        <div class="t">The greeting banner</div>
+        <div class="bi ">
+    <p class="en">Your name, the department badge, and both clocks — China time and Tanzania time. The clocks matter: a flight time quoted in the wrong one is a missed flight.</p>
+  </div>
+      </div>
+    </div><div class="key">
+      <div class="n">2</div>
+      <div class="body">
+        <div class="t">Today's floor figures</div>
+        <div class="bi ">
+    <p class="en">Cargo registered today, weight taken in today, labels printed today. A quick check that the day is moving.</p>
+  </div>
+      </div>
+    </div><div class="key">
+      <div class="n">3</div>
+      <div class="body">
+        <div class="t">Quick actions</div>
+        <div class="bi ">
+    <p class="en">The five things this desk does most, one press away: Receive cargo, Load a batch, Shipments, Issues &amp; Claims, Reports.</p>
+  </div>
+      </div>
+    </div><div class="key">
+      <div class="n">4</div>
+      <div class="body">
+        <div class="t">Needs your attention</div>
+        <div class="bi ">
+    <p class="en">Your job list, written by the system. Consignments with no photograph, batches left open too long, cargo waiting too many days. <b>Work it from the top</b> — it is ordered by what costs the business most.</p>
+  </div>
+      </div>
+    </div><div class="key">
+      <div class="n">5</div>
+      <div class="body">
+        <div class="t">The sidebar</div>
+        <div class="bi ">
+    <p class="en">Everything you can reach, grouped by the kind of work. Explained in full in the next section.</p>
+  </div>
+      </div>
+    </div></div>
+  <div class="callout warn">
+    <div class="ico">!</div>
+    <div>
+      <div class="k">Careful</div>
+      <div class="bi ">
+    <p class="en">A consignment with <b>no photograph</b> is always the most urgent row. It is registered but has nothing to argue with — if Dar reports it damaged, there is no picture of what it looked like when it left you.</p>
+  </div>
+    </div>
+  </div>
+  <div class="foot"><div class="foot-row"><span>Home, section by section</span><span>13</span></div><div class="credit">Developed by <b>Nino</b> · www.casynino.com · Tanzania +255 752 828 082 · China +86 155 2761 0603</div></div>
+</section>
+<section class="page divider">
+  <div class="num">05</div>
+  <h1>The sidebar, menu by menu</h1>
+  
+  <p>Nine doors. What each is, why it exists, and when you should be in it.</p>
+  
+</section>
+<section class="page">
+  <div class="head">
+    <div class="eyebrow">Navigation</div>
+    <h2 class="bihead">
+    <span class="en">Every menu explained</span>
+    
+  </h2>
+  </div>
+  <table><tr><th>Menu</th><th>What it is, and when to use it</th></tr>
+        <tr><td class="k">Home 首页</td><td class="">Your morning starting point and the attention panel. Open it first, and again whenever you finish a job.</td></tr><tr><td class="k">Search 搜索</td><td class="">Find any consignment by tracking number, customer name, phone or description. Use it when someone asks 'where is my box'.</td></tr><tr><td class="k">Requests 客户申请</td><td class="">Booking and pickup requests from the public website. Ring each person back and move the status along. <b>A request is not cargo.</b></td></tr><tr><td class="k">Receive Cargo 收货登记</td><td class="">The registration bench. The screen you will spend most of your day on.</td></tr><tr><td class="k">Batches 批次</td><td class="">The two permanent loading tables — Guangzhou and Hong Kong — plus the Seal &amp; dispatch panel.</td></tr><tr><td class="k">Shipments 运单</td><td class="">Everything you have ever registered and where it has got to. Read-only history.</td></tr><tr><td class="k">Customers 客户</td><td class="">The customer book. The <b>phone number is the identity</b> — one number, one customer.</td></tr><tr><td class="k">Issues &amp; Claims 问题与索赔</td><td class="">Cases raised against cargo you loaded. <b>Nothing pushes these to you</b> — open it at the end of every day.</td></tr><tr><td class="k">Reports 报表</td><td class="">Your own numbers: registered, flown, still standing, photograph compliance. No money, by design.</td></tr></table>
+  <div class="foot"><div class="foot-row"><span>Every menu explained</span><span>15</span></div><div class="credit">Developed by <b>Nino</b> · www.casynino.com · Tanzania +255 752 828 082 · China +86 155 2761 0603</div></div>
+</section>
+<section class="page divider">
+  <div class="num">06</div>
+  <h1>Every screen in detail</h1>
+  
+  <p>One chapter per screen: the picture, every control, and why it is there.</p>
+  
+</section>
+<section class="page">
+  <div class="head">
+    <div class="eyebrow">The screen you use most</div>
+    <h2 class="bihead">
+    <span class="en">Receive Cargo — the registration bench</span>
+    
+  </h2>
+    <p class="label" style="font-family:var(--mono);text-transform:none;letter-spacing:0">/app/cargo/new · 收货登记</p>
+  </div>
+  <div class="bi ">
+    <p class="en">Five sections, worked top to bottom. The system does the routing, the batch assignment and the price on its own — your job is the customer, the goods, the scale and the camera.</p>
+  </div>
+  <div class="figure crop">
+    <img src="shots/china-warehouse-en/receive-cargo-hero.png" alt="">
+    <div class="pin" style="left:60%;top:22%">1</div><div class="pin" style="left:46%;top:31%">2</div><div class="pin" style="left:60%;top:41%">3</div><div class="pin" style="left:60%;top:65%">4</div><div class="pin" style="left:60%;top:89%">5</div>
+  </div>
+  <p class="figcap">收货登记 — sections 1 and 2 of the registration form.</p>
+  <div class="keys"><div class="key">
+      <div class="n">1</div>
+      <div class="body">
+        <div class="t">1. Customer</div>
+        <div class="bi ">
+    <p class="en">Find an existing customer, or create one. Search by name, shipping mark, phone or customer code.</p>
+  </div>
+      </div>
+    </div><div class="key">
+      <div class="n">2</div>
+      <div class="body">
+        <div class="t">Find / New</div>
+        <div class="bi ">
+    <p class="en">Always search first. A customer entered twice is two histories, two balances, and a phone call to sort out.</p>
+  </div>
+      </div>
+    </div><div class="key">
+      <div class="n">3</div>
+      <div class="body">
+        <div class="t">Search field</div>
+        <div class="bi ">
+    <p class="en">The phone number is the surest match. Names are typed differently by different people; a number is a number.</p>
+  </div>
+      </div>
+    </div><div class="key">
+      <div class="n">4</div>
+      <div class="body">
+        <div class="t">2. Cargo category</div>
+        <div class="bi ">
+    <p class="en">One choice, and the system works out the airport and the price from it. Normal goods, Electronics, or Liquid &amp; special goods.</p>
+  </div>
+      </div>
+    </div><div class="key">
+      <div class="n">5</div>
+      <div class="body">
+        <div class="t">Route</div>
+        <div class="bi ">
+    <p class="en">Shown, not chosen. Electronics normally fly from Hong Kong; everything else from Guangzhou. The category decides it.</p>
+  </div>
+      </div>
+    </div></div>
+  <div class="callout stop">
+    <div class="ico">!</div>
+    <div>
+      <div class="k">Never do this</div>
+      <div class="bi ">
+    <p class="en"><b>Weigh before you type.</b> A weight typed from memory is the number the customer is billed on. At least one photograph is required by the server, not just by the form — the save is refused outright without one.</p>
+  </div>
+    </div>
+  </div>
+  <div class="foot"><div class="foot-row"><span>Receive Cargo — the registration bench</span><span>17</span></div><div class="credit">Developed by <b>Nino</b> · www.casynino.com · Tanzania +255 752 828 082 · China +86 155 2761 0603</div></div>
+</section>
+<section class="page">
+  <div class="head">
+    <div class="eyebrow">Loading and dispatch</div>
+    <h2 class="bihead">
+    <span class="en">Batches — the loading tables</span>
+    
+  </h2>
+    <p class="label" style="font-family:var(--mono);text-transform:none;letter-spacing:0">/app/batches · 批次</p>
+  </div>
+  <div class="bi ">
+    <p class="en">Two permanent tables, one per airport. Cargo lands on the right one automatically when you register it. Read the four tiles before you seal anything.</p>
+  </div>
+  <div class="figure crop">
+    <img src="shots/china-warehouse-en/batches-hero.png" alt="">
+    <div class="pin" style="left:30%;top:30%">1</div><div class="pin" style="left:72%;top:30%">2</div><div class="pin" style="left:50%;top:62%">3</div>
+  </div>
+  <p class="figcap">The Guangzhou and Hong Kong loading tables.</p>
+  <div class="keys"><div class="key">
+      <div class="n">1</div>
+      <div class="body">
+        <div class="t">Guangzhou table</div>
+        <div class="bi ">
+    <p class="en">Normal goods and liquids. Cargo waiting, total weight, customers, and the oldest piece on the table.</p>
+  </div>
+      </div>
+    </div><div class="key">
+      <div class="n">2</div>
+      <div class="body">
+        <div class="t">Hong Kong table</div>
+        <div class="bi ">
+    <p class="en">Electronics. Same four figures. Assignment is automatic — you should never have to move a piece between tables.</p>
+  </div>
+      </div>
+    </div><div class="key">
+      <div class="n">3</div>
+      <div class="body">
+        <div class="t">Seal &amp; dispatch</div>
+        <div class="bi ">
+    <p class="en">Waybill number and airline are both required, plus flight, departure date and expected arrival. This moves every piece onto the flight at once.</p>
+  </div>
+      </div>
+    </div></div>
+  <div class="callout stop">
+    <div class="ico">!</div>
+    <div>
+      <div class="k">Never do this</div>
+      <div class="bi ">
+    <p class="en"><b>There is no un-dispatch.</b> After sealing you can no longer edit or delete any of that cargo. Read the table one more time first — the oldest-piece figure and the misroute flag are there precisely for that last look.</p>
+  </div>
+    </div>
+  </div>
+  <div class="foot"><div class="foot-row"><span>Batches — the loading tables</span><span>18</span></div><div class="credit">Developed by <b>Nino</b> · www.casynino.com · Tanzania +255 752 828 082 · China +86 155 2761 0603</div></div>
+</section>
+<section class="page">
+  <div class="head">
+    <div class="eyebrow">Lookup</div>
+    <h2 class="bihead">
+    <span class="en">Search — finding one box</span>
+    
+  </h2>
+    <p class="label" style="font-family:var(--mono);text-transform:none;letter-spacing:0">/app/search · 搜索</p>
+  </div>
+  <div class="bi ">
+    <p class="en">Four ways in: a tracking number, a customer name, a phone number, or the carton reference off the packing list. Partial matches work — you do not need the whole thing.</p>
+  </div>
+  <div class="figure crop">
+    <img src="shots/china-warehouse-en/search-hero.png" alt="">
+    
+  </div>
+  <p class="figcap">The shared search screen.</p>
+  <div class="keys"><div class="key">
+      <div class="n">1</div>
+      <div class="body">
+        <div class="t">What you can type</div>
+        <div class="bi ">
+    <p class="en">TX-000125, a carton reference like GZ/26-28-7, part of a customer's name, or a phone number in any of the forms people write it.</p>
+  </div>
+      </div>
+    </div><div class="key">
+      <div class="n">2</div>
+      <div class="body">
+        <div class="t">What you will not see</div>
+        <div class="bi ">
+    <p class="en">No prices and no camera scanner. Scanning belongs to the Dar counter; this desk prints labels and never reads them.</p>
+  </div>
+      </div>
+    </div></div>
+  
+  <div class="foot"><div class="foot-row"><span>Search — finding one box</span><span>19</span></div><div class="credit">Developed by <b>Nino</b> · www.casynino.com · Tanzania +255 752 828 082 · China +86 155 2761 0603</div></div>
+</section>
+<section class="page">
+  <div class="head">
+    <div class="eyebrow">Call these people back</div>
+    <h2 class="bihead">
+    <span class="en">Requests — the website queue</span>
+    
+  </h2>
+    <p class="label" style="font-family:var(--mono);text-transform:none;letter-spacing:0">/app/requests · 客户申请</p>
+  </div>
+  <div class="bi ">
+    <p class="en">Booking and pickup requests submitted on the public site. Ring each person, agree what is happening, and move the status: pending, contacted, scheduled, completed — or cancelled.</p>
+  </div>
+  <div class="figure crop">
+    <img src="shots/china-warehouse-en/requests-hero.png" alt="">
+    
+  </div>
+  
+  <div class="keys"><div class="key">
+      <div class="n">1</div>
+      <div class="body">
+        <div class="t">A request is not a shipment</div>
+        <div class="bi ">
+    <p class="en">It can never become one by itself. Cargo is registered when the boxes are physically on your counter and somebody has weighed them.</p>
+  </div>
+      </div>
+    </div></div>
+  
+  <div class="foot"><div class="foot-row"><span>Requests — the website queue</span><span>20</span></div><div class="credit">Developed by <b>Nino</b> · www.casynino.com · Tanzania +255 752 828 082 · China +86 155 2761 0603</div></div>
+</section>
+<section class="page">
+  <div class="head">
+    <div class="eyebrow">One number, one customer</div>
+    <h2 class="bihead">
+    <span class="en">Customers — the book</span>
+    
+  </h2>
+    <p class="label" style="font-family:var(--mono);text-transform:none;letter-spacing:0">/app/customers · 客户</p>
+  </div>
+  <div class="bi ">
+    <p class="en">Every customer who has ever shipped with us, newest first. Created automatically the first time cargo is registered against a name or number.</p>
+  </div>
+  <div class="figure crop">
+    <img src="shots/china-warehouse-en/customers-hero.png" alt="">
+    
+  </div>
+  
+  <div class="keys"><div class="key">
+      <div class="n">1</div>
+      <div class="body">
+        <div class="t">Search before you create</div>
+        <div class="bi ">
+    <p class="en">The phone number is the identity. Creating a second record for the same person splits their history in half and neither half is right.</p>
+  </div>
+      </div>
+    </div></div>
+  
+  <div class="foot"><div class="foot-row"><span>Customers — the book</span><span>21</span></div><div class="credit">Developed by <b>Nino</b> · www.casynino.com · Tanzania +255 752 828 082 · China +86 155 2761 0603</div></div>
+</section>
+<section class="page">
+  <div class="head">
+    <div class="eyebrow">Answer for what you loaded</div>
+    <h2 class="bihead">
+    <span class="en">Issues &amp; Claims</span>
+    
+  </h2>
+    <p class="label" style="font-family:var(--mono);text-transform:none;letter-spacing:0">/app/exceptions · 问题与索赔</p>
+  </div>
+  <div class="bi ">
+    <p class="en">Cases raised against cargo you registered. You cannot open, approve or close a case — you answer one question, better than anyone else can: <b>was it loaded in Guangzhou?</b> Your photographs, your weight and your carton count are the evidence.</p>
+  </div>
+  <div class="figure crop">
+    <img src="shots/china-warehouse-en/issues-hero.png" alt="">
+    
+  </div>
+  
+  
+  <div class="callout warn">
+    <div class="ico">!</div>
+    <div>
+      <div class="k">Careful</div>
+      <div class="bi ">
+    <p class="en"><b>Nothing pushes these cases to you.</b> The notifications go to Customer Care, Finance and management. Make opening this page part of the end of every day.</p>
+  </div>
+    </div>
+  </div>
+  <div class="foot"><div class="foot-row"><span>Issues &amp; Claims</span><span>22</span></div><div class="credit">Developed by <b>Nino</b> · www.casynino.com · Tanzania +255 752 828 082 · China +86 155 2761 0603</div></div>
+</section>
+<section class="page">
+  <div class="head">
+    <div class="eyebrow">How the floor is doing</div>
+    <h2 class="bihead">
+    <span class="en">Reports — your own numbers</span>
+    
+  </h2>
+    <p class="label" style="font-family:var(--mono);text-transform:none;letter-spacing:0">/app/reports · 报表</p>
+  </div>
+  <div class="bi ">
+    <p class="en">Registered, flown, still standing, and the photograph compliance ring. Change the period at the top. There is no money on this report, by design — warehouse staff are measured on cargo and time.</p>
+  </div>
+  <div class="figure crop">
+    <img src="shots/china-warehouse-en/reports-hero.png" alt="">
+    
+  </div>
+  
+  
+  
+  <div class="foot"><div class="foot-row"><span>Reports — your own numbers</span><span>23</span></div><div class="credit">Developed by <b>Nino</b> · www.casynino.com · Tanzania +255 752 828 082 · China +86 155 2761 0603</div></div>
+</section>
+<section class="page divider">
+  <div class="num">07</div>
+  <h1>The complete journey</h1>
+  
+  <p>One box, from a supplier in Guangzhou to a customer's hands in Dar es Salaam.</p>
+  
+</section>
+<section class="page">
+  <div class="head">
+    <div class="eyebrow">End to end</div>
+    <h2 class="bihead">
+    <span class="en">Fifteen steps, five departments</span>
+    
+  </h2>
+  </div>
+  <div class="flow"><div class="flow-step" style="--seg:var(--draft)">
+          <div class="flow-rail"><div class="flow-dot">1</div></div>
+          <div class="flow-body">
+            <div class="who">Customer</div>
+            <div class="what">Books on the website</div>
+            
+          </div>
+        </div><div class="flow-step" style="--seg:var(--draft)">
+          <div class="flow-rail"><div class="flow-dot">2</div></div>
+          <div class="flow-body">
+            <div class="who">Guangzhou</div>
+            <div class="what">Rings the customer back</div>
+            
+          </div>
+        </div><div class="flow-step" style="--seg:var(--draft)">
+          <div class="flow-rail"><div class="flow-dot">3</div></div>
+          <div class="flow-body">
+            <div class="who">Guangzhou</div>
+            <div class="what">Cargo arrives at the warehouse</div>
+            
+          </div>
+        </div><div class="flow-step" style="--seg:var(--info)">
+          <div class="flow-rail"><div class="flow-dot">4</div></div>
+          <div class="flow-body">
+            <div class="who">Guangzhou</div>
+            <div class="what">Weigh · photograph · register</div>
+            <p>Tracking number and QR labels are created here.</p>
+          </div>
+        </div><div class="flow-step" style="--seg:var(--info)">
+          <div class="flow-rail"><div class="flow-dot">5</div></div>
+          <div class="flow-body">
+            <div class="who">Guangzhou</div>
+            <div class="what">Print labels, stick on every box</div>
+            
+          </div>
+        </div><div class="flow-step" style="--seg:var(--info)">
+          <div class="flow-rail"><div class="flow-dot">6</div></div>
+          <div class="flow-body">
+            <div class="who">Guangzhou</div>
+            <div class="what">Cargo joins a loading table</div>
+            
+          </div>
+        </div><div class="flow-step" style="--seg:var(--info)">
+          <div class="flow-rail"><div class="flow-dot">7</div></div>
+          <div class="flow-body">
+            <div class="who">Guangzhou</div>
+            <div class="what">Seal and dispatch onto the flight</div>
+            <p>Cannot be undone. Your part ends here.</p>
+          </div>
+        </div><div class="flow-step" style="--seg:var(--owed)">
+          <div class="flow-rail"><div class="flow-dot">8</div></div>
+          <div class="flow-body">
+            <div class="who">In the air</div>
+            <div class="what">China → Tanzania</div>
+            
+          </div>
+        </div><div class="flow-step" style="--seg:var(--owed)">
+          <div class="flow-rail"><div class="flow-dot">9</div></div>
+          <div class="flow-body">
+            <div class="who">Dar floor</div>
+            <div class="what">Flight lands, batch marked arrived</div>
+            
+          </div>
+        </div><div class="flow-step" style="--seg:var(--owed)">
+          <div class="flow-rail"><div class="flow-dot">10</div></div>
+          <div class="flow-body">
+            <div class="who">Dar floor</div>
+            <div class="what">Check in against the manifest</div>
+            
+          </div>
+        </div><div class="flow-step" style="--seg:var(--owed)">
+          <div class="flow-rail"><div class="flow-dot">11</div></div>
+          <div class="flow-body">
+            <div class="who">System</div>
+            <div class="what">Cargo priced automatically</div>
+            
+          </div>
+        </div><div class="flow-step" style="--seg:var(--owed)">
+          <div class="flow-rail"><div class="flow-dot">12</div></div>
+          <div class="flow-body">
+            <div class="who">Finance</div>
+            <div class="what">Confirm the price → invoice</div>
+            
+          </div>
+        </div><div class="flow-step" style="--seg:var(--owed)">
+          <div class="flow-rail"><div class="flow-dot">13</div></div>
+          <div class="flow-body">
+            <div class="who">Customer Care</div>
+            <div class="what">Chase the customer for payment</div>
+            
+          </div>
+        </div><div class="flow-step" style="--seg:var(--paid)">
+          <div class="flow-rail"><div class="flow-dot">14</div></div>
+          <div class="flow-body">
+            <div class="who">Finance</div>
+            <div class="what">Verify payment · issue pickup note</div>
+            
+          </div>
+        </div><div class="flow-step" style="--seg:var(--paid)">
+          <div class="flow-rail"><div class="flow-dot">15</div></div>
+          <div class="flow-body">
+            <div class="who">Dar floor</div>
+            <div class="what">Scan · photograph · hand over</div>
+            
+          </div>
+        </div></div>
+  <div class="foot"><div class="foot-row"><span>Fifteen steps, five departments</span><span>25</span></div><div class="credit">Developed by <b>Nino</b> · www.casynino.com · Tanzania +255 752 828 082 · China +86 155 2761 0603</div></div>
+</section>
+<section class="page divider">
+  <div class="num">08</div>
+  <h1>A worked example</h1>
+  
+  <p>One real consignment, followed all the way through.</p>
+  
+</section>
+<section class="page">
+  <div class="head">
+    <div class="eyebrow">Follow it through</div>
+    <h2 class="bihead">
+    <span class="en">TX-000042 · shoes for John Peter</span>
+    
+  </h2>
+  </div>
+  <div class="example-hd"><div><div class="k">Customer</div><div class="v">John Peter</div></div><div><div class="k">Tracking</div><div class="v">TX-000042</div></div><div><div class="k">Weight</div><div class="v">3.6 kg</div></div><div><div class="k">Cargo</div><div class="v">Shoes 鞋子</div></div></div>
+<table><tr><th>Stage</th><th>What happens, and who does it</th></tr>
+        <tr><td class="k">At your bench</td><td class="">John's boxes arrive. You search 0764 197 748, find him, pick <b>Normal goods</b>, weigh 3.6 kg, count 2 cartons, type 鞋子, take two photographs and save. The system creates TX-000042 and two labels: TX-000042-P1 and -P2.</td></tr><tr><td class="k">Labels</td><td class="">You print both stickers and attach one to each box before they leave the bench.</td></tr><tr><td class="k">Loading</td><td class="">Shoes are normal goods, so it lands on the Guangzhou table automatically.</td></tr><tr><td class="k">Dispatch</td><td class="">You seal the table with waybill 176-44821905 on Ethiopian Airlines ET605. TX-000042 is now beyond your reach.</td></tr><tr><td class="k">Dar</td><td class="">Both boxes are ticked in against the manifest. The system prices it: 3.6 kg × USD 13.50 = USD 48.60.</td></tr><tr><td class="k">Money</td><td class="">Finance confirms the price, Customer Care rings John, John pays, Finance verifies and issues pickup note PN-2026-000042.</td></tr><tr><td class="k">Collected</td><td class="">John comes to the counter. The clerk scans one carton, both boxes are accounted for, a handover photo is taken, and TX-000042 is delivered.</td></tr></table>
+  <div class="foot"><div class="foot-row"><span>TX-000042 · shoes for John Peter</span><span>27</span></div><div class="credit">Developed by <b>Nino</b> · www.casynino.com · Tanzania +255 752 828 082 · China +86 155 2761 0603</div></div>
+</section>
+<section class="page divider">
+  <div class="num">09</div>
+  <h1>When things go wrong</h1>
+  
+  <p>The mistakes that actually happen here, and what to do about each.</p>
+  
+</section>
+<section class="page">
+  <div class="head">
+    <div class="eyebrow">Fix it this way</div>
+    <h2 class="bihead">
+    <span class="en">Common mistakes</span>
+    
+  </h2>
+  </div>
+  <table><tr><th>The mistake</th><th>What it causes</th><th>What to do</th></tr>
+        <tr><td class="k">Weight typed from memory</td><td class="">The customer is billed on a number nobody measured.</td><td class="">Re-weigh and correct it while the cargo is still in China.</td></tr><tr><td class="k">One label on two boxes</td><td class="">Two boxes with one identity — nobody can say which went missing.</td><td class="">Reprint from the consignment and re-label. Never copy a sticker.</td></tr><tr><td class="k">No photograph</td><td class="">A damage claim arrives and you have nothing to answer it with.</td><td class="">Open the consignment and add photos before it flies.</td></tr><tr><td class="k">Customer entered twice</td><td class="">History and balance split across two records.</td><td class="">Search by phone first. Tell management to merge duplicates.</td></tr><tr><td class="k">Registering a website request</td><td class="">A tracking number exists for boxes nobody has seen.</td><td class="">Register only when the boxes are on the counter.</td></tr><tr><td class="k">Sealing without reading</td><td class="">Wrong cargo flies, and it cannot be undone.</td><td class="">Check the four tiles and any misroute flag, then dispatch.</td></tr><tr><td class="k">Never opening Issues &amp; Claims</td><td class="">Cases about your cargo sit unanswered; nothing notifies you.</td><td class="">Check it at the end of every day.</td></tr></table>
+  <div class="foot"><div class="foot-row"><span>Common mistakes</span><span>29</span></div><div class="credit">Developed by <b>Nino</b> · www.casynino.com · Tanzania +255 752 828 082 · China +86 155 2761 0603</div></div>
+</section>
+<section class="page divider">
+  <div class="num">10</div>
+  <h1>Working well</h1>
+  
+  <p>Habits that make the whole chain easier.</p>
+  
+</section>
+<section class="page">
+  <div class="head">
+    <div class="eyebrow">Do it this way</div>
+    <h2 class="bihead">
+    <span class="en">Best practice</span>
+    
+  </h2>
+  </div>
+  <div class="cards two"><div class="card">
+          <span class="label">Scale first</span>
+          <h3>Weigh, then type</h3>
+          
+          <div class="bi ">
+    <p class="en">Every figure downstream is the one you measured. Nobody checks it again.</p>
+  </div>
+        </div><div class="card">
+          <span class="label">Photograph</span>
+          <h3>Two pictures, always</h3>
+          
+          <div class="bi ">
+    <p class="en">One of the goods, one of the packed box. It costs ten seconds and settles arguments months later.</p>
+  </div>
+        </div><div class="card">
+          <span class="label">Label</span>
+          <h3>Stick before it moves</h3>
+          
+          <div class="bi ">
+    <p class="en">A box that leaves the bench unlabelled is a box nobody can identify.</p>
+  </div>
+        </div><div class="card">
+          <span class="label">Batches</span>
+          <h3>Do not let a table age</h3>
+          
+          <div class="bi ">
+    <p class="en">A table left open stops being a batch and becomes a shelf. Watch the oldest-piece figure.</p>
+  </div>
+        </div><div class="card">
+          <span class="label">Language</span>
+          <h3>Type in Chinese freely</h3>
+          
+          <div class="bi ">
+    <p class="en">Your Chinese is kept exactly as written, and Dar is shown an English rendering beside it.</p>
+  </div>
+        </div><div class="card">
+          <span class="label">End of day</span>
+          <h3>Two pages before you leave</h3>
+          
+          <div class="bi ">
+    <p class="en">Issues &amp; Claims, then Reports. Five minutes, and nothing is left hanging overnight.</p>
+  </div>
+        </div></div>
+  <div class="foot"><div class="foot-row"><span>Best practice</span><span>31</span></div><div class="credit">Developed by <b>Nino</b> · www.casynino.com · Tanzania +255 752 828 082 · China +86 155 2761 0603</div></div>
+</section>
+<section class="page divider">
+  <div class="num">11</div>
+  <h1>Questions people ask</h1>
+  
+  <p>The ones that come up in the first week.</p>
+  
+</section>
+<section class="page">
+  <div class="head">
+    <div class="eyebrow">FAQ</div>
+    <h2 class="bihead">
+    <span class="en">Frequently asked</span>
+    
+  </h2>
+  </div>
+  <table><tr><th>Question</th><th>Answer</th></tr>
+        <tr><td class="k">I typed the wrong weight. Can I fix it?</td><td class="">Yes, while the cargo is still in China. Open the consignment and press Edit. After dispatch you cannot — ask management.</td></tr><tr><td class="k">I registered the same boxes twice.</td><td class="">Delete the duplicate from the panel at the foot of the edit page and write why. Nothing is truly destroyed — the photos and history survive.</td></tr><tr><td class="k">Why can I not see the price?</td><td class="">By design. Pricing is Finance's. A rate box on this form would put pricing in the hands of whoever is holding the scale.</td></tr><tr><td class="k">A customer has no phone number.</td><td class="">You can still register. The record is flagged so somebody confirms it before the cargo lands.</td></tr><tr><td class="k">The system says my cargo is on the wrong table.</td><td class="">Assignment is automatic, so that warning should be impossible. Check the cargo category before dismissing it.</td></tr><tr><td class="k">Can I use my phone instead of the computer?</td><td class="">Yes. Every screen works on a phone, and the camera is the easiest way to take the cargo photographs.</td></tr></table>
+  <div class="foot"><div class="foot-row"><span>Frequently asked</span><span>33</span></div><div class="credit">Developed by <b>Nino</b> · www.casynino.com · Tanzania +255 752 828 082 · China +86 155 2761 0603</div></div>
+</section>
+<section class="page divider">
+  <div class="num">12</div>
+  <h1>Summary</h1>
+  
+  <p>What to remember when everything else has been forgotten.</p>
+  
+</section>
+<section class="page">
+  <div class="head">
+    <div class="eyebrow">Keep this one</div>
+    <h2 class="bihead">
+    <span class="en">The Guangzhou desk in one page</span>
+    
+  </h2>
+  </div>
+  <div class="cards three"><div class="card">
+          <span class="label">Every day</span>
+          <h3>Do</h3>
+          
+          <div class="bi ">
+    <p class="en">Read the attention panel first · weigh before typing · photograph everything · one label per box · check Issues &amp; Claims before you leave.</p>
+  </div>
+        </div><div class="card">
+          <span class="label">Never</span>
+          <h3>Don't</h3>
+          
+          <div class="bi ">
+    <p class="en">Guess a weight · copy a label onto a second box · register a website request as cargo · seal a table without reading it · share your account.</p>
+  </div>
+        </div><div class="card">
+          <span class="label">Remember</span>
+          <h3>The rule</h3>
+          
+          <div class="bi ">
+    <p class="en">Nobody downstream can fix what you get wrong. The scale, the camera and the label are the whole job.</p>
+  </div>
+        </div></div>
+<div class="callout tip">
+    <div class="ico">★</div>
+    <div>
+      <div class="k">If you remember one sentence</div>
+      <div class="bi ">
+    <p class="en">Get the weight, the count and the picture right, and every desk after yours can do its job.</p>
+  </div>
+    </div>
+  </div>
+  <div class="foot"><div class="foot-row"><span>The Guangzhou desk in one page</span><span>35</span></div><div class="credit">Developed by <b>Nino</b> · www.casynino.com · Tanzania +255 752 828 082 · China +86 155 2761 0603</div></div>
+</section>
