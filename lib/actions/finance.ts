@@ -1316,12 +1316,24 @@ export async function applyInvoiceDiscount(
           amountAdjusted: true,
           exchangeRate: true,
           localCurrency: true,
+          /* The rest of what the bill stood on, for the row Finance checks:
+             putting a discount back restores every part, not only this one. */
+          freightOverride: true,
+          freightRateOverride: true,
+          freightRateMethod: true,
+          freightRateQuantity: true,
+          storageCharge: true,
+          otherCharges: true,
           /* Cutting a discount raises what is owed, so the same question the
              correction door asks: are the boxes still allowed to leave. */
           shipment: {
             select: {
               id: true,
               status: true,
+              quotedMethod: true,
+              packages: true,
+              chargeableKg: true,
+              weightKg: true,
               pickupNote: { select: { noteNumber: true, status: true } },
             },
           },
@@ -1436,14 +1448,16 @@ export async function applyInvoiceDiscount(
           toNumber(invoice.amountAdjusted)
         );
 
-        /* The claim: both the balance and the discount have to be what this
-           transaction read, so two people discounting at once cannot stack.
+        /* The claim: the balance, the discount and the total have to be what
+           this transaction read, so two people discounting at once cannot
+           stack and a price moved in the meantime is not written over.
            A throw here unwinds every bill in this batch. */
         const claimed = await tx.invoice.updateMany({
           where: {
             id: invoice.id,
             amountPaid: invoice.amountPaid,
             discount: invoice.discount,
+            total: invoice.total,
           },
           data: {
             discount: new Prisma.Decimal(share),
@@ -1457,6 +1471,35 @@ export async function applyInvoiceDiscount(
           throw new Error(
             "This bill changed a moment ago. Reload the page and look again."
           );
+        }
+
+        /* A discount is a price moved, so Finance is told here as it is for the
+           bill editor and the agreed rate: same test, same row, same queue.
+           One row per bill, because each is checked and put back on its own. */
+        if (
+          !can(user.role, "invoice.priceReview") &&
+          Math.abs(total - toNumber(invoice.total)) > 0.005
+        ) {
+          await recordPriceChange(tx, {
+            invoiceId: invoice.id,
+            actorId: user.id,
+            currency: invoice.currency,
+            totalBefore: toNumber(invoice.total),
+            freightBefore:
+              invoice.freightOverride === null
+                ? null
+                : toNumber(invoice.freightOverride),
+            rateBefore:
+              invoice.freightRateOverride === null
+                ? null
+                : toNumber(invoice.freightRateOverride),
+            ...agreementBefore(invoice, invoice.shipment),
+            storageBefore: toNumber(invoice.storageCharge),
+            otherBefore: toNumber(invoice.otherCharges),
+            discountBefore: wasDiscount,
+            totalAfter: total,
+            reason: input.reason || null,
+          });
         }
 
         /* A discount cut on a settled bill reopens the balance. The cargo goes

@@ -152,6 +152,20 @@ export default {
                 },
                 {
                   "label": [
+                    "Check",
+                    "Angalia"
+                  ],
+                  "title": [
+                    "Prices Support moves",
+                    "Bei ambazo Support inabadilisha"
+                  ],
+                  "body": [
+                    "Customer Care may confirm a price, give a discount and agree a rate. A price they move comes to you to check, a quick discount included. *Open it, then press 'Checked — this price is fine' or 'Put it back'.*",
+                    "Customer Care wanaweza kuthibitisha bei, kutoa punguzo na kukubaliana kiwango. Bei wanayoibadilisha inakuja kwako uikague, hata punguzo la haraka. *Ifungue, kisha bonyeza 'Checked — this price is fine' au 'Put it back'.*"
+                  ]
+                },
+                {
+                  "label": [
                     "New",
                     "Mpya"
                   ],

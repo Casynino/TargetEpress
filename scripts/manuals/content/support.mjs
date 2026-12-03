@@ -138,6 +138,20 @@ export default {
                 },
                 {
                   "label": [
+                    "Check",
+                    "Angalia"
+                  ],
+                  "title": [
+                    "Prices you move",
+                    "Bei unazobadilisha"
+                  ],
+                  "body": [
+                    "You can confirm a price, give a discount, agree a rate and remove storage. A discount or a new rate is now shown to Finance to check, a quick discount included. *They can put it back, so move a price only when it was agreed.*",
+                    "Unaweza kuthibitisha bei, kutoa punguzo, kukubaliana kiwango na kuondoa gharama ya uhifadhi. Punguzo au kiwango kipya sasa kinaonyeshwa kwa Fedha ikague, hata punguzo la haraka. *Wanaweza kuirudisha, kwa hiyo badilisha bei tu ikiwa imekubaliwa.*"
+                  ]
+                },
+                {
+                  "label": [
                     "New",
                     "Mpya"
                   ],
@@ -184,8 +198,8 @@ export default {
                   label: ["You may not say", "Huwezi kusema"],
                   title: ["“The money arrived”", "“Pesa imefika”"],
                   body: [
-                    "Only Finance can. That single denial is why this desk can ring customers all day without ever being able to release cargo or move a figure — and why nobody can pressure you into doing it.",
-                    "Ni Fedha pekee wanaoweza. Kukatazwa huko ndiko kunakofanya kitengo hiki kiweze kupiga simu kwa wateja siku nzima bila kuweza kutoa mzigo au kuhamisha takwimu — na ndiyo maana hakuna anayeweza kukushinikiza kufanya hivyo.",
+                    "Only Finance can. That is why this desk can ring customers all day without ever being able to release cargo that has not been paid for — and why nobody can pressure you into saying it has been.",
+                    "Ni Fedha pekee wanaoweza. Ndiyo maana kitengo hiki kinaweza kupiga simu kwa wateja siku nzima bila kuweza kutoa mzigo ambao haujalipiwa — na ndiyo maana hakuna anayeweza kukushinikiza useme umelipiwa.",
                   ],
                 },
               ],
@@ -214,18 +228,18 @@ export default {
               items: [
                 {
                   label: ["You may", "Unaweza"],
-                  title: ["Talk, bill, chase, record", "Kuongea, kutoza, kufuatilia, kuandika"],
+                  title: ["Talk, price, chase, record", "Kuongea, kupanga bei, kufuatilia, kuandika"],
                   body: [
-                    "See every consignment and what the customer owes · bill a customer and edit an invoice · chase with a pre-written Swahili reminder on WhatsApp · take a payment claim with evidence · print a pickup note Finance already issued · open and close tickets and sourcing requests · quote from the rate book.",
-                    "Kuona kila mzigo na deni la mteja · kutoza mteja na kuhariri ankara · kufuatilia kwa ujumbe wa Kiswahili ulioandaliwa kwenye WhatsApp · kuchukua dai la malipo pamoja na ushahidi · kuchapisha hati ya kuchukua iliyotolewa na Fedha · kufungua na kufunga tiketi na maombi ya kutafuta bidhaa · kunukuu kutoka kitabu cha bei.",
+                    "See every consignment and what the customer owes · bill a customer and edit an invoice · confirm a price · give a discount or agree a rate · charge or remove storage · chase with a pre-written Swahili reminder on WhatsApp · take a payment claim with evidence · print a pickup note Finance already issued · open and close tickets and sourcing requests · quote from the rate book.",
+                    "Kuona kila mzigo na deni la mteja · kutoza mteja na kuhariri ankara · kuthibitisha bei · kutoa punguzo au kukubaliana kiwango · kutoza au kuondoa gharama ya uhifadhi · kufuatilia kwa ujumbe wa Kiswahili ulioandaliwa kwenye WhatsApp · kuchukua dai la malipo pamoja na ushahidi · kuchapisha hati ya kuchukua iliyotolewa na Fedha · kufungua na kufunga tiketi na maombi ya kutafuta bidhaa · kunukuu kutoka kitabu cha bei.",
                   ],
                 },
                 {
                   label: ["You may not", "Huwezi"],
-                  title: ["Confirm money, issue notes, discount", "Kuthibitisha pesa, kutoa hati, kupunguza bei"],
+                  title: ["Confirm money, issue notes, keep the books", "Kuthibitisha pesa, kutoa hati, kutunza vitabu"],
                   body: [
-                    "Say money arrived · verify your own submission · issue or cancel a pickup note · give a discount · open the company's books — accounts, ledger, costs, profit · touch the cargo: no registering, scanning, receiving or releasing.",
-                    "Kusema pesa imefika · kuthibitisha uwasilishaji wako mwenyewe · kutoa au kufuta hati ya kuchukua · kutoa punguzo · kufungua vitabu vya kampuni — akaunti, daftari, gharama, faida · kugusa mzigo: hakuna kusajili, kuskani, kupokea wala kukabidhi.",
+                    "Say money arrived · verify your own submission · issue or cancel a pickup note · say your own price change is checked · change the rate book or the company’s exchange rate · open the company's books — accounts, ledger, costs, profit · touch the cargo: no registering, scanning, receiving or releasing.",
+                    "Kusema pesa imefika · kuthibitisha uwasilishaji wako mwenyewe · kutoa au kufuta hati ya kuchukua · kusema badiliko lako la bei limekaguliwa · kubadilisha kitabu cha bei au kiwango cha kubadilisha fedha cha kampuni · kufungua vitabu vya kampuni — akaunti, daftari, gharama, faida · kugusa mzigo: hakuna kusajili, kuskani, kupokea wala kukabidhi.",
                   ],
                 },
               ],
@@ -514,7 +528,7 @@ export default {
                 { who: ["Dar floor", "Warehouse la Dar"], what: ["Checked in against the manifest", "Unakaguliwa kwa orodha ya mizigo"], tone: "draft" },
                 { who: ["System", "Mfumo"], what: ["Priced automatically as a DRAFT", "Unapangiwa bei kiotomatiki kama RASIMU"], tone: "draft",
                   note: ["Do not quote this figure.", "Usinukuu kiasi hiki."] },
-                { who: ["Finance", "Fedha"], what: ["Confirm the price → a real bill", "Wanathibitisha bei → ankara halisi"], tone: "owed" },
+                { who: ["You or Finance", "Wewe au Fedha"], what: ["Confirm the price → a real bill", "Thibitisha bei → ankara halisi"], tone: "owed" },
                 { who: ["You", "Wewe"], what: ["The row appears on your call list", "Mstari unatokea kwenye orodha yako ya simu"], tone: "info" },
                 { who: ["You", "Wewe"], what: ["Ring or WhatsApp the customer", "Piga simu au WhatsApp kwa mteja"], tone: "info",
                   note: ["Quote the row, never the band total.", "Nukuu mstari, siyo jumla ya juu."] },
@@ -553,7 +567,7 @@ export default {
               type: "table",
               head: [["Stage", "Hatua"], ["What you do", "Unachofanya"]],
               rows: [
-                [["Row appears", "Mstari unatokea"], ["Finance confirms the price. TX-000042 lands on your call list with 'Ring them' in the Next action column.", "Fedha wanathibitisha bei. TX-000042 unatokea kwenye orodha yako ya simu na 'Mpigie simu' kwenye safu ya Hatua Inayofuata."]],
+                [["Row appears", "Mstari unatokea"], ["You or Finance confirm the price. TX-000042 lands on your call list with 'Ring them' in the Next action column.", "Wewe au Fedha mnathibitisha bei. TX-000042 unatokea kwenye orodha yako ya simu na 'Mpigie simu' kwenye safu ya Hatua Inayofuata."]],
                 [["You ring", "Unapiga simu"], ["You press the WhatsApp icon. The Swahili reminder is pre-written with his name, TX-000042, shoes, the invoice number and the amount in shillings.", "Unabonyeza alama ya WhatsApp. Ujumbe wa Kiswahili umeshaandikwa na jina lake, TX-000042, viatu, namba ya ankara na kiasi kwa shilingi."]],
                 [["He pays", "Analipa"], ["John sends the money by M-Pesa and forwards you the confirmation screenshot.", "John anatuma pesa kwa M-Pesa na kukutumia picha ya uthibitisho."]],
                 [["You record it", "Unaiandika"], ["You open the payment icon on his row, type the M-Pesa reference, attach his screenshot, and hand it up. Nothing has settled yet.", "Unafungua alama ya malipo kwenye mstari wake, unaandika namba ya M-Pesa, unaambatisha picha yake, na kuwasilisha. Bado hakuna kilichokamilika."]],
@@ -579,7 +593,7 @@ export default {
               head: [["The mistake", "Kosa"], ["What it causes", "Linalosababisha"], ["What to do", "Cha kufanya"]],
               rows: [
                 [["Quoting the band total", "Kunukuu jumla ya juu"], ["You quote a live estimate; the customer pays a different figure and disputes it.", "Unanukuu makadirio; mteja analipa kiasi tofauti na kupinga."], ["Quote the amount on the customer's own row.", "Nukuu kiasi kilicho kwenye mstari wa mteja mwenyewe."]],
-                [["Quoting a draft", "Kunukuu rasimu"], ["You ask for a figure the business has not agreed. It may change.", "Unaomba kiasi ambacho kampuni haijakubali. Kinaweza kubadilika."], ["Wait for Finance to confirm the price.", "Subiri Fedha wathibitishe bei."]],
+                [["Quoting a draft", "Kunukuu rasimu"], ["You ask for a figure the business has not agreed. It may change.", "Unaomba kiasi ambacho kampuni haijakubali. Kinaweza kubadilika."], ["Confirm the price first, or ask Finance to.", "Thibitisha bei kwanza, au waombe Fedha."]],
                 [["A reference with no attachment", "Namba bila kiambatisho"], ["Finance cannot verify it and sends it back; the customer waits another day.", "Fedha hawawezi kuthibitisha na wanarudisha; mteja anasubiri siku nyingine."], ["Always attach the screenshot or slip.", "Daima ambatisha picha au risiti."]],
                 [["A second claim after a rejection", "Dai la pili baada ya kukataliwa"], ["Two claims on one bill; the system refuses and the record looks like a cover-up.", "Madai mawili kwa ankara moja; mfumo unakataa na kumbukumbu inaonekana kama kuficha."], ["Correct the claim against the same invoice.", "Rekebisha dai kwa ankara ileile."]],
                 [["Telling a customer to collect too early", "Kumwambia mteja aje mapema mno"], ["They travel to the warehouse and are turned away.", "Anasafiri hadi warehouse na kurudishwa."], ["Wait until the cargo shows Ready for pickup.", "Subiri hadi mzigo uonyeshe Tayari kuchukuliwa."]],
@@ -606,7 +620,7 @@ export default {
               items: [
                 { label: ["Order", "Mpangilio"], title: ["Work the panel in its order", "Fanya kazi kwa mpangilio wa paneli"], body: ["It is already sorted by what costs the business most. Do not pick by eye.", "Imeshapangwa kwa hasara kubwa kwa kampuni. Usichague kwa macho."] },
                 { label: ["Rejections", "Yaliyorudishwa"], title: ["Clear them first", "Zishughulikie kwanza"], body: ["A rejection means a customer believes they paid and the business disagrees. Nothing is more urgent.", "Kukataliwa maana yake mteja anaamini amelipa na kampuni haikubali. Hakuna cha dharura zaidi."] },
-                { label: ["Quotes", "Nukuu"], title: ["Read the rate book", "Soma kitabu cha bei"], body: ["Never quote from memory. If you think a rate is wrong, tell Finance — do not tell the customer a different number.", "Usinukuu kwa kumbukumbu. Ukidhani bei si sahihi, waambie Fedha — usimwambie mteja kiasi tofauti."] },
+                { label: ["Quotes", "Nukuu"], title: ["Read the rate book", "Soma kitabu cha bei"], body: ["Never quote from memory. If a rate in the book is wrong, tell Finance. A special rate for one customer goes on their bill, never only in your reply.", "Usinukuu kwa kumbukumbu. Ukidhani bei kwenye kitabu si sahihi, waambie Fedha. Bei maalum ya mteja mmoja inaandikwa kwenye ankara yake, siyo kwenye jibu lako tu."] },
                 { label: ["Evidence", "Ushahidi"], title: ["Proof, not promises", "Ushahidi, siyo ahadi"], body: ["A reference on its own comes straight back. Attach the file the first time.", "Namba peke yake inarudi mara moja. Ambatisha faili mara ya kwanza."] },
                 { label: ["Notes", "Maelezo"], title: ["Write internal notes freely", "Andika maelezo ya ndani bila wasiwasi"], body: ["They are never shown to the customer, and they save the next person the whole conversation.", "Hayaonyeshwi kwa mteja, na yanamwokoa ajaye mazungumzo yote."] },
                 { label: ["Promises", "Ahadi"], title: ["Never promise a release", "Usiahidi kutolewa kwa mzigo"], body: ["You cannot issue the note. Say 'once Finance confirms' — and mean it.", "Huwezi kutoa hati. Sema 'baada ya Fedha kuthibitisha' — na uwe na maana."] },
@@ -630,8 +644,9 @@ export default {
               head: [["Question", "Swali"], ["Answer", "Jibu"]],
               rows: [
                 [["The customer paid but the system still says unpaid.", "Mteja amelipa lakini mfumo bado unasema hajalipa."], ["Your claim is with Finance. Nothing settles until they verify it — that is the design, not a delay you caused.", "Dai lako liko kwa Fedha. Hakuna kinachokamilika hadi wathibitishe — hiyo ndiyo muundo, siyo ucheleweshaji wako."]],
-                [["Can I give a discount?", "Naweza kutoa punguzo?"], ["No. You can edit an invoice's notes and other charges, but not the discount. That is deliberate.", "Hapana. Unaweza kuhariri maelezo na gharama nyingine za ankara, lakini siyo punguzo. Hiyo ni kwa makusudi."]],
-                [["A customer is angry about storage charges.", "Mteja amekasirika kuhusu gharama za uhifadhi."], ["Storage is free for 7 days, then USD 2 per day. Explain the policy, and send billing questions to Finance.", "Uhifadhi ni bure kwa siku 7, kisha USD 2 kwa siku. Eleza sera, na peleka maswali ya ankara kwa Fedha."]],
+                [["Can I confirm a price?", "Naweza kuthibitisha bei?"], ["Yes, once Dar has checked the cargo in. Confirming turns the draft into a bill the customer owes, so read the weight and the rate before you press.", "Ndiyo, baada ya warehouse la Dar kuupokea mzigo. Kuthibitisha kunageuza rasimu kuwa ankara ambayo mteja anadaiwa, kwa hiyo soma uzito na kiwango kabla ya kubonyeza."]],
+                [["Can I give a discount?", "Naweza kutoa punguzo?"], ["Yes: press 'Give a discount' on the bill or the payment screen. Every price you move goes to Finance to check, and they can put it back. Until they look, you can undo your own change while nothing has been paid on the bill.", "Ndiyo: bonyeza 'Give a discount' kwenye ankara au ukurasa wa malipo. Kila bei unayoibadilisha inaenda kwa Fedha ikaguliwe, na wanaweza kuirudisha. Kabla hawajaiangalia, unaweza kutengua badiliko lako mwenyewe ikiwa hakuna kilicholipwa kwenye ankara."]],
+                [["A customer is angry about storage charges.", "Mteja amekasirika kuhusu gharama za uhifadhi."], ["Storage is free for 7 days, then USD 2 per day. Explain the policy. If it should be forgiven, press 'Remove the storage fee'; your name is recorded.", "Uhifadhi ni bure kwa siku 7, kisha USD 2 kwa siku. Eleza sera. Ikiwa inapaswa kusamehewa, bonyeza 'Remove the storage fee'; jina lako linaandikwa."]],
                 [["Someone is asking for a price before they are a customer.", "Mtu anauliza bei kabla hajawa mteja."], ["That is normal. Open a ticket with just a name or phone number and read the quote off Price Configuration.", "Ni kawaida. Fungua tiketi kwa jina au namba ya simu tu na usome nukuu kutoka Mipangilio ya Bei."]],
                 [["Can I see how much the company has in the bank?", "Naweza kuona kampuni ina kiasi gani benki?"], ["No. You chase a customer's bill; you do not keep the books. Those are two different permissions on purpose.", "Hapana. Wewe unafuatilia ankara ya mteja; huwezi kutunza vitabu. Hayo ni mamlaka mawili tofauti kwa makusudi."]],
               ],

@@ -579,8 +579,8 @@ const CUSTOMER_CARE: Permission[] = [
     whom, from what to what — and can put it back in one press. The control is
     that nothing is quiet, not that nothing is allowed.
 
-    invoice.priceConfirm is deliberately still absent: signing a price off, and
-    reviewing what this desk did, stay with Finance.
+    invoice.priceReview is deliberately absent: reviewing what this desk did
+    stays with Finance.
   */
   "invoice.discount",
   /*
@@ -601,15 +601,12 @@ const CUSTOMER_CARE: Permission[] = [
   /*
     FORGIVING THE STORAGE FEE, WHICH IS NOT A DISCOUNT.
 
-    This desk deliberately has no invoice.discount: a discount is any figure
-    off any bill, and that decision belongs to Finance. A storage waiver is
-    not that. The amount is not chosen — it is whatever the clock accrued —
-    and the conversation is always the same one this desk is already having:
-    the customer was late, they are standing at the counter, and somebody has
-    to say whether the late days are charged.
+    Its own key, apart from invoice.discount. The amount is not chosen — it is
+    whatever the clock accrued — and the conversation is always the same one
+    this desk is already having: the customer was late, they are standing at
+    the counter, and somebody has to say whether the late days are charged.
 
-    Bounded, audited and reasoned, so it can sit here without handing this
-    desk the power to write money off generally.
+    Bounded, audited and reasoned.
   */
   "invoice.storage.waive",
   /* And the list of everything accruing it, because this is the desk that
